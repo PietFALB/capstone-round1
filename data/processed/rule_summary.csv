@@ -1,0 +1,5 @@
+rule,alerts,true_positives,false_positives,false_positive_rate,rule_label
+R1,320860,1509,319351,0.9953,"R1 Large transaction (>= EUR 10,000)"
+R2,144319,60,144259,0.9996,"R2 Cash/crypto (>= EUR 3,000)"
+R3,49915,328,49587,0.9934,R3 Fan-out (>= 5 receivers/day)
+R4,6775,450,6325,0.9336,R4 Fan-in (>= 5 senders/day)

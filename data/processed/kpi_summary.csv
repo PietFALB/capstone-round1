@@ -1,0 +1,14 @@
+metric,value
+Transactions analysed,5078345.0
+Laundering transactions (ground truth),5177.0
+Alerts generated (account-days),363685.0
+False-positive alerts,361563.0
+False-positive rate,0.9942
+Laundering transactions caught by any rule,3094.0
+Detection rate (share of laundering caught),0.5976
+Assumed minutes per alert (estimate),37.5
+Veldhaven: alerts per month (estimate),1500.0
+Veldhaven: analyst hours per month on alerts,937.5
+Veldhaven: analyst hours per month on false positives,932.0
+Veldhaven: FTE on false positives (140 h/month per FTE),6.7
+Veldhaven: monthly cost of false-positive review (EUR),41941.0

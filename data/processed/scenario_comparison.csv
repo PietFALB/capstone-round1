@@ -1,0 +1,3 @@
+scenario,large_amount_threshold_eur,cash_crypto_threshold_eur,alerts,false_positive_rate,laundering_caught,laundering_total,detection_rate
+Baseline,10000,3000,363685,0.9942,3094,5177,0.5976
+Tuned (higher thresholds),100000,10000,207147,0.9957,1968,5177,0.3801
