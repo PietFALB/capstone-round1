@@ -46,7 +46,7 @@ Hits are grouped into **one alert per account per day** (363,685 alerts). An ale
 | # | Sheet | What it shows | Why Chleo cares |
 |---|---|---|---|
 | 1 | **KPIs** | False positives 99.4% · Laundering caught 59.8% · Alerts analysed 363,685 · Analyst hours/month on false alarms 932 · FTE on false alarms 6.7 · Cost/month of false alarms €41,941 | The problem in time and money, for *this* bank. Hours/FTE/cost = 1,500 alerts × 37.5 min × €45/h × measured false-positive rate (*estimates*, see tooltips) |
-| 2 | **Per rule** | False-positive rate per rule: R1 99.53%, R2 99.96%, R3 99.34%, R4 93.36% | No single rule is the culprit; all are blunt. Fan-in (R4) is the least noisy |
+| 2 | **Per rule** | Real laundering per 1,000 alerts, per rule: R1 4.7 · R2 0.4 · R3 6.6 · **R4 66.4**. Calculated field `(1 − false-positive rate) × 1,000` | Fan-in (R4) finds 10× more laundering per alert than any other rule; cash/crypto (R2) finds almost none. Shown per 1,000 alerts instead of as a false-positive rate (93–99.96%), because near-identical bars hid the difference |
 | 3 | **Per day** | Alerts per day, 1–10 Sept 2022, false (grey) vs true (orange) positives | The workload is daily and the real cases are a thin sliver. Low bars on 3, 4 and 10 Sept are weekends: workload follows transaction volume |
 | 4 | **Rules combined** | Share of alerts that are real laundering by number of rules fired: 1 rule 0.8%, 2 rules 0.1%, 3 rules 1.0%, **4 rules 55%** (33 of 60) | Prioritisation idea: alerts where several rules fire deserve attention first. A cheap win alongside the AI assistant |
 | 5 | **Tuning** | Laundering caught, baseline vs higher thresholds: 59.8% → 38.0% | Why "just raise the thresholds" is not the answer |
