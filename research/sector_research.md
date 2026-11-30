@@ -1,5 +1,7 @@
 # Sector research: anti-money laundering at a mid-size Dutch bank
 
+> Compliance terms (Wwft, DNB, MLRO, KYC, UBO, AFC and others) are explained in the glossary at the end of the main `README.md`.
+
 ## 1. Sector and company size
 
 | | |

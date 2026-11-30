@@ -1,5 +1,7 @@
 # Use cases for Veldhaven Bank
 
+> Compliance terms (Wwft, DNB, MLRO, KYC, UBO, AFC and others) are explained in the glossary at the end of the main `README.md`.
+
 All three follow one pattern: **the AI does one well-defined drafting job, and a qualified person makes the decision.**
 
 ## Use case 1: AML alert triage assistant (core, built in the POC)

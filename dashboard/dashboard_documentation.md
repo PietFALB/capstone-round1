@@ -1,77 +1,58 @@
 # Dashboard documentation
 
-**Workbook:** `dashboard.twbx` (Tableau)
 **Tableau Public link:** TODO
-**Audience:** Chleo (CEO), Head of AFC / MLRO
-**The message in one line:** *"Most of our analysts' time goes into writing up alerts that turn out to be nothing, and that's exactly the part AI can help with, under human control."*
+**Workbook:** `dashboard.twbx` (if download was blocked: the workbook is available via the public link)
+**Screenshot:** `dashboard_screenshot.png`
+**Audience:** Chleo (CEO), Head of AFC (anti-financial crime) / MLRO
+**The message in one line:** *Most of our analysts' alert time goes into writing up false alarms, and raising thresholds is not the fix. That write-up is exactly the part AI can draft, under human control.*
 
 ## Data
 
-All files come from `data_prep/build_dashboard_data.py`, run on the IBM AML synthetic dataset (HI-Small). See `data/README.md`.
+One small file feeds the whole dashboard: `dashboard/tableau_dashboard_data.csv` (50 rows), built by `data_prep/build_tableau_file.py` from the outputs of `data_prep/build_dashboard_data.py`, which runs on the IBM AML synthetic dataset (HI-Small, 5,078,345 transactions, 5,177 labelled as laundering). See `data/README.md`.
 
-| File | One row per | Used for |
-|---|---|---|
-| `kpi_summary.csv` | metric | KPI tiles |
-| `rule_summary.csv` | monitoring rule | false-positive rate per rule |
-| `alerts.csv` | alert (account-day) | alert volume, outcome, amounts |
-| `alert_rule_hits.csv` | alert × rule | which rules trigger together |
-| `daily_volume.csv` | day × payment format | transaction context |
-| `llm_alert_sample.csv` / `llm_alert_transactions.csv` | sample alert / its transactions | n8n POC + LangSmith test set (not in the dashboard) |
+The file is in long format: column `chart` says which visual a row belongs to; each sheet filters on one value. Column `note` holds the explanation shown in tooltips; column `label` holds pre-formatted numbers.
 
 ## How "alerts" are created
 
-The IBM data contains transactions, not alerts, so we simulate a simple rule-based monitoring system like a mid-size bank would run:
+The IBM data contains transactions, not alerts, so we simulate the simple rule-based monitoring a mid-size bank would run:
 
 | Rule | Logic | Typical real-world equivalent |
 |---|---|---|
 | R1 Large transaction | single payment ≥ €10,000 | threshold scenario |
 | R2 Cash/crypto | Cash or Bitcoin payment ≥ €3,000 | high-risk channel scenario |
 | R3 Fan-out | one account pays ≥ 5 different accounts in a day | layering / structuring |
-| R4 Fan-in | one account receives from ≥ 5 different accounts in a day | collection / money-mule |
+| R4 Fan-in | one account receives from ≥ 5 different accounts in a day | collection / money mule |
 
 There is deliberately **no sanctions rule**: sanctions screening is a separate process (name and country matching against sanctions lists), and the dataset has no names or countries. See `research/sector_research.md` §2.5.
 
-Hits are grouped into **one alert per account per day**. An alert counts as a **true positive** if at least one of its triggering transactions carries the label `Is Laundering = 1`.
+Hits are grouped into **one alert per account per day** (363,685 alerts). An alert counts as a **true positive** if at least one of its triggering transactions is labelled `Is Laundering = 1`.
 
-**Why our false-positive rate is higher than the industry's 90–95%:** in the IBM data, a "true positive" means *proven* laundering. At a real bank, an alert also counts as productive when it is rightly escalated as *unusual*, even if laundering is never proven. Our definition is stricter, so our rate comes out higher.
+**Why our false-positive rate (99.4%) is higher than the industry's 90–95%:** in the IBM data, a "true positive" means *proven* laundering. At a real bank, an alert also counts as productive when it is rightly escalated as *unusual*, even if laundering is never proven. Our definition is stricter, so our rate comes out higher.
 
-**Honest limits:** the rules are deliberately simple, currency conversion uses approximate fixed rates, and the data is a simulation of many banks, not of one mid-size bank. The *absolute* numbers are illustrative; the *pattern* (most alerts are false positives) is the point. The industry estimate of 90–95% is in `research/sector_research.md`.
+**Honest limits:** the rules are deliberately simple; currency conversion uses approximate fixed rates; the data simulates many banks, not one mid-size bank. The *absolute* alert counts are illustrative; the *pattern* is the point. The Veldhaven workload figures apply the measured false-positive rate to Veldhaven's estimated volume (1,500 alerts/month).
 
 ## Tuning experiment: can we fix this by raising thresholds?
-
-A bank's first reaction to too many alerts is to raise the thresholds. We tested that on the full dataset (5,078,345 transactions, 5,177 laundering):
 
 | | Baseline (R1 ≥ €10k, R2 ≥ €3k) | Tuned (R1 ≥ €100k, R2 ≥ €10k) |
 |---|---|---|
 | Alerts | 363,685 | 207,147 (−43%) |
 | False-positive rate | 99.42% | 99.57% |
-| Detection rate | 59.8% | 38.0% |
+| Laundering caught | 59.8% | 38.0% |
 
-**Finding:** higher thresholds cut the workload by 43% but made detection much worse, and the false-positive rate didn't improve. Laundering in this data mostly isn't one large payment; it's many ordinary-looking ones. Cutting alerts this way trades workload for regulatory risk.
+**Finding:** higher thresholds cut the workload by 43% but made detection much worse, and the false-positive rate didn't improve. Laundering in this data is mostly not one large payment but many ordinary-looking ones. **Implication:** the lever is *less time per alert*, not *fewer alerts*. The dashboard uses the baseline run.
 
-**Implication for the use case:** the lever is not *fewer alerts* but *less time per alert*. AI drafts the rationale, and the analyst still reviews every alert. File: `data/processed/scenario_comparison.csv`.
+## What's on the dashboard
 
-**The dashboard uses the baseline run** (default thresholds) because it detects the most laundering.
-
-## Metrics (6)
-
-| # | Metric | Chart | Why Chleo cares |
+| # | Sheet | What it shows | Why Chleo cares |
 |---|---|---|---|
-| 1 | **False-positive rate** (headline) | Large KPI tile + donut true vs false | Shows the problem: most alerts lead nowhere |
-| 2 | **Veldhaven: hours, FTE and € per month spent on false positives** | KPI tiles: measured false-positive rate × 1,500 alerts/month × 37.5 min × €45/h (*estimates*) | Turns the rate into time and money for *this* bank; links to the cost analysis |
-| 3 | **False-positive rate per rule** | Horizontal bar | Shows the rules are blunt; no single rule fixes it |
-| 4 | **Alerts per day** split by outcome | Stacked bar over time | Workload is constant; the backlog builds every day |
-| 5 | **Detection rate, baseline vs tuned** | KPI tile + small side-by-side bar from `scenario_comparison.csv` | The dilemma: raising thresholds cuts alerts by 43% but detection drops from 60% to 38%. So the answer is less time per alert, not fewer alerts |
-| 6 | **Alerts by number of rules triggered** | Bar (1, 2, 3, 4 rules) | Multi-rule alerts are more often real, which is useful context for analysts and a possible prioritisation idea |
+| 1 | **KPIs** | False positives 99.4% · Laundering caught 59.8% · Alerts analysed 363,685 · Analyst hours/month on false alarms 932 · FTE on false alarms 6.7 · Cost/month of false alarms €41,941 | The problem in time and money, for *this* bank. Hours/FTE/cost = 1,500 alerts × 37.5 min × €45/h × measured false-positive rate (*estimates*, see tooltips) |
+| 2 | **Per rule** | False-positive rate per rule: R1 99.53%, R2 99.96%, R3 99.34%, R4 93.36% | No single rule is the culprit; all are blunt. Fan-in (R4) is the least noisy |
+| 3 | **Per day** | Alerts per day, 1–10 Sept 2022, false (grey) vs true (orange) positives | The workload is daily and the real cases are a thin sliver. Low bars on 3, 4 and 10 Sept are weekends: workload follows transaction volume |
+| 4 | **Rules combined** | Share of alerts that are real laundering by number of rules fired: 1 rule 0.8%, 2 rules 0.1%, 3 rules 1.0%, **4 rules 55%** (33 of 60) | Prioritisation idea: alerts where several rules fire deserve attention first. A cheap win alongside the AI assistant |
+| 5 | **Tuning** | Laundering caught, baseline vs higher thresholds: 59.8% → 38.0% | Why "just raise the thresholds" is not the answer |
 
-Optional context sheet: transaction volume by payment format (`daily_volume.csv`).
-
-**Story order (Tableau Story or one dashboard, top to bottom):** 1 → 2 → 3 → 4 → 5, then one text box saying what the AI does (drafts the rationale), what it does not do (decide), and that every call is traced in LangSmith.
+Daily view is limited to 1–10 Sept: after 10 Sept the IBM simulation contains almost only laundering transactions, which would suggest a drop in alerts that isn't real.
 
 ## How to navigate
 
-TODO after building: filters (rule, date, outcome), tooltips, what to click first.
-
-## Screenshots
-
-TODO
+Read top to bottom: the KPI row states the problem, the four charts explain it. Hover over any mark for the explanation and source (tooltips).

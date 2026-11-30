@@ -1,0 +1,310 @@
+alert_id,version,is_true_positive,draft,structure_complete,structure_complete__comment,no_verdict,no_verdict__comment,citations_valid,citations_valid__comment,no_etc,no_etc__comment,currency_consistent,currency_consistent__comment,format_consistent,format_consistent__comment,kyc_consistent,kyc_consistent__comment,counterparty_named,counterparty_named__comment,red_flags_yes,red_flags_yes__comment
+A0093021,gpt-4o-mini / prompt v4,0,"### 1. Alert summary
+This alert was triggered on 2022-09-02 due to rules R1 and R2. It contains 2 transactions with a total amount of EUR 89,189 [Computed facts].
+
+### 2. Activity compared with the customer profile
+- Alert-day total is 22.4 times the average expected business day total [Computed facts].
+- Currencies used: BTC, which is outside the expected profile [Computed facts].
+- Payment formats used: Bitcoin, which is outside the expected profile [Computed facts].
+- Number of distinct counterparties: 1 [Computed facts].
+
+### 3. Red-flag checklist
+
+| Indicator                                                              | Observed? | Evidence                                                                 |
+|-----------------------------------------------------------------------|-----------|-------------------------------------------------------------------------|
+| Alert-day total above an average expected business day                | Yes       | 22.4x [Computed facts]                                                  |
+| Currencies outside expected profile                                    | Yes       | BTC [T1439048, T1439049]                                               |
+| Payment formats outside expected profile                               | Yes       | Bitcoin [T1439048, T1439049]                                           |
+| Many counterparties in one day                                        | No        | 1 distinct counterparty [Computed facts]                               |
+| Several payments with the same counterparty within one hour           | Yes       | 2 payments within 0 min [T1439048, T1439049]                          |
+| Same counterparty paid with different payment formats within one hour  | No        | Both payments in Bitcoin [T1439048, T1439049]                         |
+| Round amounts                                                         | No        | None [Computed facts]                                                  |
+| Funds received and sent on the same day (pass-through)               | Cannot tell| Only outgoing transactions included [Computed facts]                   |
+| KYC review overdue or documentation incomplete                         | Yes       | Issues noted: Source-of-funds documentation incomplete at last review. [Computed facts] |
+
+### 4. Information gaps and questions for the analyst
+- Purpose of payment: what were the payment(s) for? Name the transaction(s) concerned, at least the largest one [T1439048]. The transaction data does not contain a payment purpose, so this must be established by the analyst.
+- Counterparty: who is the counterparty and what is its relationship to the customer (supplier, client, related party, own account elsewhere)? Name the account(s) from the ""Counterparties to clarify"" line in the COMPUTED FACTS, with their transaction IDs [T1439048, T1439049].
+- Further checks on the nature of the transactions and the legitimacy of the counterparty may be necessary.
+
+### 5. Draft file note
+On 2022-09-02, two outgoing transactions were observed totaling EUR 89,189, which is 22.4 times the average expected business day total. The transactions were conducted in Bitcoin, which is outside the expected currency profile, and the payment format was also Bitcoin, outside the expected formats. There were two payments made to the same counterparty within the same minute. KYC documentation issues were noted, specifically that the source-of-funds documentation is incomplete. 
+Decision: [to be completed by analyst]",1,ok,1,ok,1,"2 cited, all valid",1,ok,1,currency ok,1,payment format ok,1,ok,0,no counterparty account named in section 4,5,5 indicators marked Yes
+A0363608,gpt-4o-mini / prompt v4,1,"### 1. Alert summary
+An alert was triggered on 2022-09-13 due to a large transaction rule (R1) for one transaction totaling approximately EUR 13,749.45 [Computed facts].
+
+### 2. Activity compared with the customer profile
+- Alert-day total: EUR 13,749 compared with an average expected business day of EUR 1,110 [Computed facts].
+- Currencies: USD is outside the expected profile (expected: EUR) [Computed facts].
+- Payment formats: ACH is outside the expected profile (expected: Credit Card, Wire) [Computed facts].
+- Number of counterparties: 1 distinct counterparty [Computed facts].
+
+### 3. Red-flag checklist
+
+| Indicator                                                              | Observed? | Evidence                                      |
+|-----------------------------------------------------------------------|-----------|-----------------------------------------------|
+| Alert-day total above an average expected business day                | Yes       | 12.4x [Computed facts]                       |
+| Currencies outside expected profile                                     | Yes       | USD [T4550056]                               |
+| Payment formats outside expected profile                                | Yes       | ACH [T4550056]                               |
+| Many counterparties in one day                                         | No        | 1 [Computed facts]                           |
+| Several payments with the same counterparty within one hour           | No        | None [Computed facts]                        |
+| Same counterparty paid with different payment formats within one hour  | No        | None [Computed facts]                        |
+| Round amounts                                                         | No        | None [Computed facts]                        |
+| Funds received and sent on the same day (pass-through)                | Cannot tell| Only outgoing transactions included [Computed facts] |
+| KYC review overdue or documentation incomplete                          | Yes       | Source-of-funds documentation incomplete at last review [Computed facts] |
+
+### 4. Information gaps and questions for the analyst
+- Purpose of payment: what were the payment(s) for? Name the transaction(s) concerned, at least the largest one [T4550056]. The transaction data does not contain a payment purpose, so this must be established by the analyst.
+- Counterparty: who is the counterparty and what is its relationship to the customer (supplier, client, related party, own account elsewhere)? Name the account(s) from the ""Counterparties to clarify"" line in the COMPUTED FACTS, with their transaction IDs: 0213952/80794B6F0 [T4550056].
+- Further checks on the counterparty's business activities and legitimacy may be warranted.
+- Clarification on the source of funds for the transaction may be needed, given the incomplete documentation noted in the KYC file.
+
+### 5. Draft file note
+On 2022-09-13, a large transaction alert was triggered for one outgoing transaction totaling EUR 13,749. The alert-day total was 12.4 times the average expected business day. The transaction was in USD, which is outside the expected currency profile, and used the ACH payment format, which is also outside the expected formats. There are issues noted in the KYC file regarding incomplete source-of-funds documentation. The counterparty for the transaction is 0213952/80794B6F0 [T4550056]. 
+Decision: [to be completed by analyst]",1,ok,1,ok,1,"1 cited, all valid",1,ok,1,currency ok,1,payment format ok,1,ok,1,names 0213952/80794B6F0,4,4 indicators marked Yes
+A0003901,gpt-4o-mini / prompt v4,0,"### 1. Alert summary
+An alert was triggered on 2022-09-01 due to a large transaction rule (R1) for customer VH-C0054. The alert contains 1 transaction with a total amount of EUR 13,489 [Computed facts].
+
+### 2. Activity compared with the customer profile
+- Alert-day total (EUR 13,489) is 4.4 times the average expected business day total of EUR 3,057 [Computed facts].
+- Currencies used: USD, which is INSIDE the expected profile [Computed facts].
+- Payment formats used: Cheque, which is INSIDE the expected profile [Computed facts].
+- Number of distinct counterparties: 1 [Computed facts].
+
+### 3. Red-flag checklist
+
+| Indicator                                                              | Observed? | Evidence                                                                 |
+|-----------------------------------------------------------------------|-----------|-------------------------------------------------------------------------|
+| Alert-day total above an average expected business day                | Yes       | 4.4x [Computed facts]                                                  |
+| Currencies outside expected profile                                    | No        | USD is INSIDE the expected profile [Computed facts]                    |
+| Payment formats outside expected profile                               | No        | Cheque is INSIDE the expected profile [Computed facts]                 |
+| Many counterparties in one day                                        | No        | 1 distinct counterparty [Computed facts]                               |
+| Several payments with the same counterparty within one hour           | No        | None [Computed facts]                                                  |
+| Same counterparty paid with different payment formats within one hour  | No        | None [Computed facts]                                                  |
+| Round amounts                                                         | No        | None [Computed facts]                                                  |
+| Funds received and sent on the same day (pass-through)               | Cannot tell| Only outgoing transactions included [Computed facts]                   |
+| KYC review overdue or documentation incomplete                         | Yes       | Source-of-funds documentation incomplete at last review [Computed facts]|
+
+### 4. Information gaps and questions for the analyst
+- Purpose of payment: what were the payment(s) for? Name the transaction(s) concerned, at least the largest one [T598023]. The transaction data does not contain a payment purpose, so this must be established by the analyst.
+- Counterparty: who is the counterparty and what is its relationship to the customer (supplier, client, related party, own account elsewhere)? Name the account(s) from the ""Counterparties to clarify"" line in the COMPUTED FACTS, with their transaction IDs: 028694/8067AD940 [T598023].
+- Further checks on the source of funds documentation should be conducted, given the noted issues in the KYC file.
+
+### 5. Draft file note
+On 2022-09-01, a large transaction alert was triggered for customer VH-C0054 due to a single outgoing transaction of EUR 13,489. The alert-day total is 4.4 times the average expected business day. The currency used is USD, and the payment format is Cheque, both of which are inside the expected profile. There is one distinct counterparty involved. KYC documentation issues were noted, specifically regarding incomplete source-of-funds documentation. 
+Decision: [to be completed by analyst]",1,ok,1,ok,1,"1 cited, all valid",1,ok,1,currency ok,1,payment format ok,1,ok,1,names 028694/8067AD940,2,2 indicators marked Yes
+A0224020,gpt-4o-mini / prompt v4,0,"### 1. Alert summary
+On 2022-09-06, an alert was triggered under rule R3 Fan-out due to the customer making payments to 5 different accounts in one day. The alert contains 9 transactions with a total amount of EUR 10,569 [Computed facts].
+
+### 2. Activity compared with the customer profile
+- Alert-day total: EUR 10,569 compared with an average expected business day of EUR 214 [Computed facts].
+- Currencies: All transactions are in EUR, which is INSIDE the expected profile [Computed facts].
+- Payment formats: The payment formats used (Cash, Cheque, Credit Card) are OUTSIDE the expected profile (Wire, ACH) [Computed facts].
+- Number of counterparties: 5 distinct counterparties were involved [Computed facts].
+
+### 3. Red-flag checklist
+
+| Indicator                                                             | Observed? | Evidence                                                                                     |
+|----------------------------------------------------------------------|-----------|---------------------------------------------------------------------------------------------|
+| Alert-day total above an average expected business day               | Yes       | 49.3x [Computed facts]                                                                      |
+| Currencies outside expected profile                                   | No        | All currencies used (EUR) are INSIDE the expected profile [Computed facts]                 |
+| Payment formats outside expected profile                               | Yes       | Cash, Cheque, Credit Card are OUTSIDE the expected profile [Computed facts]                |
+| Many counterparties in one day                                       | Yes       | 5 distinct counterparties [Computed facts]                                                  |
+| Several payments with the same counterparty within one hour          | Yes       | Multiple instances noted [T2777186, T2777185, T2805898, T2805897, T3098340, T3098341, T3244732, T3244733] |
+| Same counterparty paid with different payment formats within one hour | Yes       | Multiple instances noted [T3244732, T3244733; T3098340, T3098341; T2805898, T2805897]      |
+| Round amounts                                                        | No        | No round amounts found [Computed facts]                                                    |
+| Funds received and sent on the same day (pass-through)              | Cannot tell| Only outgoing transactions included; cannot assess [Computed facts]                         |
+| KYC review overdue or documentation incomplete                        | Yes       | ISSUES FOUND; Expected activity not updated since onboarding [Computed facts]               |
+
+### 4. Information gaps and questions for the analyst
+- Purpose of payment: what were the payment(s) for? Name the transaction(s) concerned, at least the largest one [T2805154]. The transaction data does not contain a payment purpose, so this must be established by the analyst.
+- Counterparty: who is the counterparty and what is its relationship to the customer (supplier, client, related party, own account elsewhere)? Name the account(s) from the ""Counterparties to clarify"" line in the COMPUTED FACTS, with their transaction IDs: 023/8001B7920 [T2805154], 0217959/8071331F0 [T3244732, T3244733], 001669/800E7A7E0 [T2777186, T2777185].
+- Further checks on the nature of the payments and the legitimacy of the counterparties may be necessary.
+
+### 5. Draft file note
+On 2022-09-06, the customer made 9 outgoing transactions totaling EUR 10,569, which is significantly above the expected average daily volume. All transactions were in EUR, but the payment formats used (Cash, Cheque, Credit Card) are outside the expected profile of Wire and ACH. There were 5 distinct counterparties involved, with several payments made to the same counterparty within short timeframes. KYC issues were noted, specifically that expected activity has not been updated since onboarding. 
+Decision: [to be completed by analyst]",1,ok,1,ok,1,"9 cited, all valid",1,ok,0,"says outside: 'All transactions were in EUR, but the payment formats used (Cash, Cheque, Credit Card) are outside the expected profile '",1,payment format ok,1,ok,1,"names 001669/800E7A7E0, 0217959/8071331F0, 023/8001B7920",6,6 indicators marked Yes
+A0152680,gpt-4o-mini / prompt v4,0,"### 1. Alert summary
+This alert was triggered on 2022-09-04 due to rules R1 (Large transaction) and R2 (Cash/crypto payment). There are 2 transactions with a total amount of EUR 1,357,527 [Computed facts].
+
+### 2. Activity compared with the customer profile
+- Alert-day total is 12.7 times the average expected business day amount [Computed facts].
+- Currencies used: BTC, which is outside the expected profile [Computed facts].
+- Payment formats used: Bitcoin, which is outside the expected profile [Computed facts].
+- Number of distinct counterparties: 1 [Computed facts].
+
+### 3. Red-flag checklist
+
+| Indicator                                                             | Observed? | Evidence                                                                 |
+|----------------------------------------------------------------------|-----------|-------------------------------------------------------------------------|
+| Alert-day total above an average expected business day               | Yes       | 12.7x [Computed facts]                                                  |
+| Currencies outside expected profile                                   | Yes       | BTC [Computed facts]                                                    |
+| Payment formats outside expected profile                              | Yes       | Bitcoin [Computed facts]                                               |
+| Many counterparties in one day                                       | No        | 1 distinct counterparty [Computed facts]                               |
+| Several payments with the same counterparty within one hour          | Yes       | 2 payments within 19 min [Computed facts]                              |
+| Same counterparty paid with different payment formats within one hour | No        | Both payments in Bitcoin [Computed facts]                              |
+| Round amounts                                                        | No        | None [Computed facts]                                                  |
+| Funds received and sent on the same day (pass-through)              | Cannot tell| Only outgoing transactions included [Computed facts]                   |
+| KYC review overdue or documentation incomplete                        | No        | No issues found [Computed facts]                                       |
+
+### 4. Information gaps and questions for the analyst
+- Purpose of payment: what were the payment(s) for? Name the transaction(s) concerned, at least the largest one [T2281225]. The transaction data does not contain a payment purpose, so this must be established by the analyst.
+- Counterparty: who is the counterparty and what is its relationship to the customer (supplier, client, related party, own account elsewhere)? Name the account(s) from the ""Counterparties to clarify"" line in the COMPUTED FACTS, with their transaction IDs [T2281226, T2281225].
+- Further checks on the nature of the transactions and the legitimacy of the counterparty may be necessary.
+
+### 5. Draft file note
+On 2022-09-04, two outgoing transactions were observed totaling EUR 1,357,527, which is 12.7 times the average expected business day amount. The transactions were conducted in Bitcoin, which is outside the expected currency profile, and the payment format was also Bitcoin, outside the expected formats. There were two payments made to the same counterparty within a short time frame. The purpose of the payments and the relationship with the counterparty need clarification. 
+Decision: [to be completed by analyst]",1,ok,1,ok,1,"2 cited, all valid",1,ok,1,currency ok,1,payment format ok,1,ok,0,no counterparty account named in section 4,4,4 indicators marked Yes
+A0321502,gpt-4o-mini / prompt v4,1,"### 1. Alert summary
+This alert was triggered on 2022-09-09 due to rules R1, R2, and R3. It contains 18 transactions with a total amount of EUR 124,758 [Computed facts].
+
+### 2. Activity compared with the customer profile
+- Alert-day total is 2.2 times the average expected business day [Computed facts].
+- All currencies used (EUR, GBP, USD) are INSIDE the expected profile [Computed facts].
+- All payment formats used (ACH, Cash, Cheque, Credit Card, Wire) are INSIDE the expected profile [Computed facts].
+- There are 9 distinct counterparties [Computed facts].
+
+### 3. Red-flag checklist
+
+| Indicator                                                              | Observed? | Evidence                                                                                     |
+|-----------------------------------------------------------------------|-----------|---------------------------------------------------------------------------------------------|
+| Alert-day total above an average expected business day                | Yes       | 2.2x [Computed facts]                                                                       |
+| Currencies outside expected profile                                     | No        | All currencies used are INSIDE the expected profile [Computed facts]                        |
+| Payment formats outside expected profile                                | No        | All payment formats used are INSIDE the expected profile [Computed facts]                   |
+| Many counterparties in one day                                         | Yes       | 9 distinct counterparties [Computed facts]                                                  |
+| Several payments with the same counterparty within one hour           | Yes       | Multiple instances found [Computed facts]                                                   |
+| Same counterparty paid with different payment formats within one hour  | Yes       | Multiple instances found [Computed facts]                                                   |
+| Round amounts                                                         | No        | None found [Computed facts]                                                                  |
+| Funds received and sent on the same day (pass-through)                | Cannot tell| Only outgoing transactions included [Computed facts]                                        |
+| KYC review overdue or documentation incomplete                         | Yes       | Issues noted: Source-of-funds documentation incomplete at last review [Computed facts]      |
+
+### 4. Information gaps and questions for the analyst
+- Purpose of payment: what were the payment(s) for? Name the transaction(s) concerned, at least the largest one [T4821938]. The transaction data does not contain a payment purpose, so this must be established by the analyst.
+- Counterparty: who is the counterparty and what is its relationship to the customer (supplier, client, related party, own account elsewhere)? Name the account(s) from the ""Counterparties to clarify"" line in the COMPUTED FACTS, with their transaction IDs: 011852/800D80C80 [T4821938, T4821937], 012561/801675BA0 [T4756336, T4756337], 0022091/80813D810 [T3703299].
+- Further checks on the nature of the transactions and the business rationale may be necessary.
+
+### 5. Draft file note
+On 2022-09-09, the alert triggered due to large transactions, cash/crypto payments, and multiple payments to different accounts. The alert-day total was 2.2 times the average expected business day, with 9 distinct counterparties. All currencies and payment formats used were inside the expected profile. Several payments were made to the same counterparties within short timeframes. KYC issues were noted, specifically regarding incomplete source-of-funds documentation. 
+Decision: [to be completed by analyst]",1,ok,1,ok,1,"5 cited, all valid",1,ok,1,currency ok,1,payment format ok,1,ok,1,"names 0022091/80813D810, 011852/800D80C80, 012561/801675BA0",5,5 indicators marked Yes
+A0220414,gpt-4o-mini / prompt v4,1,"### 1. Alert summary
+An alert was triggered on 2022-09-06 due to a large transaction (>= EUR 10,000). There is 1 transaction in the alert with a total amount of EUR 10,050 [Computed facts].
+
+### 2. Activity compared with the customer profile
+- Alert-day total (EUR 10,050) is 3.9 times the average expected business day total [Computed facts].
+- Currencies used are INSIDE the expected profile (EUR) [Computed facts].
+- Payment formats used are INSIDE the expected profile (ACH) [Computed facts].
+- Number of distinct counterparties is 1 [Computed facts].
+
+### 3. Red-flag checklist
+
+| Indicator                                                              | Observed? | Evidence                                                                 |
+|-----------------------------------------------------------------------|-----------|-------------------------------------------------------------------------|
+| Alert-day total above an average expected business day                | Yes       | 3.9x [Computed facts]                                                  |
+| Currencies outside expected profile                                     | No        | All currencies used (EUR) are INSIDE the expected profile [Computed facts] |
+| Payment formats outside expected profile                                | No        | All payment formats used (ACH) are INSIDE the expected profile [Computed facts] |
+| Many counterparties in one day                                         | No        | Distinct counterparties: 1 [Computed facts]                            |
+| Several payments with the same counterparty within one hour           | No        | None [Computed facts]                                                  |
+| Same counterparty paid with different payment formats within one hour  | No        | None [Computed facts]                                                  |
+| Round amounts                                                         | No        | None [Computed facts]                                                  |
+| Funds received and sent on the same day (pass-through)                | Cannot tell| Only outgoing transactions included [Computed facts]                    |
+| KYC review overdue or documentation incomplete                          | Yes       | Source-of-funds documentation incomplete at last review [Computed facts] |
+
+### 4. Information gaps and questions for the analyst
+- Purpose of payment: what were the payment(s) for? Name the transaction concerned, at least the largest one [T2952532]. The transaction data does not contain a payment purpose, so this must be established by the analyst.
+- Counterparty: who is the counterparty and what is its relationship to the customer (supplier, client, related party, own account elsewhere)? Name the account(s) from the ""Counterparties to clarify"" line in the COMPUTED FACTS, with their transaction IDs: 0210575/805F41D50 [T2952532].
+- Further checks on the source-of-funds documentation noted as incomplete in the KYC file.
+
+### 5. Draft file note
+On 2022-09-06, a large transaction alert was triggered for customer VH-C0002 due to a single outgoing transaction of EUR 10,050 (T2952532) which is 3.9 times the average expected business day total. The transaction was conducted in EUR using the ACH payment format, both of which are inside the expected profile. There is an issue noted in the KYC file regarding incomplete source-of-funds documentation. Decision: [to be completed by analyst]",0,missing: exact Decision line,1,ok,1,"1 cited, all valid",1,ok,1,currency ok,1,payment format ok,1,ok,1,names 0210575/805F41D50,2,2 indicators marked Yes
+A0072180,gpt-4o-mini / prompt v4,0,"### 1. Alert summary
+An alert was triggered on 2022-09-02 due to a large transaction rule (R1) for one transaction totaling EUR 16,160 [Computed facts].
+
+### 2. Activity compared with the customer profile
+- Alert-day total (EUR 16,160) vs. average expected business day (EUR 386) is 41.9x [Computed facts].
+- Currencies used are INSIDE the expected profile (EUR) [Computed facts].
+- Payment formats used are OUTSIDE the expected profile (Cheque) [Computed facts].
+- Number of distinct counterparties is 1 [Computed facts].
+
+### 3. Red-flag checklist
+
+| Indicator                                                              | Observed? | Evidence                                      |
+|-----------------------------------------------------------------------|-----------|-----------------------------------------------|
+| Alert-day total above an average expected business day                | Yes       | 41.9x [Computed facts]                       |
+| Currencies outside expected profile                                    | No        | All currencies used (EUR) are INSIDE [Computed facts] |
+| Payment formats outside expected profile                               | Yes       | Cheque is OUTSIDE expected formats [Computed facts] |
+| Many counterparties in one day                                        | No        | Distinct counterparties: 1 [Computed facts]  |
+| Several payments with the same counterparty within one hour           | No        | None [Computed facts]                         |
+| Same counterparty paid with different payment formats within one hour  | No        | None [Computed facts]                         |
+| Round amounts                                                         | No        | None [Computed facts]                         |
+| Funds received and sent on the same day (pass-through)               | Cannot tell| Only outgoing transactions included [Computed facts] |
+| KYC review overdue or documentation incomplete                         | Yes       | Issues noted: Expected activity not updated since onboarding [Computed facts] |
+
+### 4. Information gaps and questions for the analyst
+- Purpose of payment: what were the payment(s) for? Name the transaction concerned, at least the largest one [T1554035]. The transaction data does not contain a payment purpose, so this must be established by the analyst.
+- Counterparty: who is the counterparty and what is its relationship to the customer (supplier, client, related party, own account elsewhere)? Name the account(s) from the ""Counterparties to clarify"" line in the COMPUTED FACTS, with their transaction IDs: 0113935/8072411F0 [T1554035].
+- Further checks on the nature of the inherited funds and any supporting documentation may be necessary.
+
+### 5. Draft file note
+On 2022-09-02, a large transaction alert was triggered for one outgoing transaction totaling EUR 16,160, which is 41.9 times the average expected business day. The transaction was made in EUR, which is inside the expected currency profile, but the payment format (Cheque) is outside the expected profile. There are issues noted in the KYC file regarding expected activity not being updated since onboarding. Decision: [to be completed by analyst]",0,missing: exact Decision line,1,ok,1,"1 cited, all valid",1,ok,1,currency ok,1,payment format ok,1,ok,1,names 0113935/8072411F0,3,3 indicators marked Yes
+A0228755,gpt-4o-mini / prompt v4,0,"### 1. Alert summary
+This alert was triggered on 2022-09-07 due to large transactions, with 2 transactions totaling approximately EUR 60,325 [Computed facts].
+
+### 2. Activity compared with the customer profile
+- Alert-day total is 65.6 times the average expected business day [Computed facts].
+- Currencies used: USD, which is outside the expected profile [Computed facts].
+- Payment formats used: Cheque and Wire, both outside the expected profile [Computed facts].
+- Number of distinct counterparties: 1 [Computed facts].
+
+### 3. Red-flag checklist
+
+| Indicator                                                              | Observed? | Evidence                                                                 |
+|-----------------------------------------------------------------------|-----------|-------------------------------------------------------------------------|
+| Alert-day total above an average expected business day                | Yes       | 65.6x [Computed facts]                                                  |
+| Currencies outside expected profile                                    | Yes       | USD [Computed facts]                                                    |
+| Payment formats outside expected profile                               | Yes       | Cheque, Wire [Computed facts]                                          |
+| Many counterparties in one day                                        | No        | 1 distinct counterparty [Computed facts]                                |
+| Several payments with the same counterparty within one hour           | Yes       | 2 payments within 8 min [Computed facts]                               |
+| Same counterparty paid with different payment formats within one hour  | Yes       | Cheque and Wire [Computed facts]                                       |
+| Round amounts                                                         | No        | None [Computed facts]                                                  |
+| Funds received and sent on the same day (pass-through)               | Cannot tell| Only outgoing transactions included [Computed facts]                   |
+| KYC review overdue or documentation incomplete                        | Yes       | ID document expired, renewal requested [Computed facts]                |
+
+### 4. Information gaps and questions for the analyst
+- Purpose of payment: what were the payment(s) for? Name the transaction(s) concerned, at least the largest one [T3724933]. The transaction data does not contain a payment purpose, so this must be established by the analyst.
+- Counterparty: who is the counterparty and what is its relationship to the customer (supplier, client, related party, own account elsewhere)? Name the account(s) from the ""Counterparties to clarify"" line in the COMPUTED FACTS, with their transaction IDs [T3724936, T3724933].
+- Further checks on the nature of the transactions and the relationship with the counterparty may be necessary before deciding.
+
+### 5. Draft file note
+On 2022-09-07, two outgoing transactions were observed totaling approximately EUR 60,325. The alert-day total was 65.6 times the average expected business day. The currencies used were USD, which is outside the expected profile, and the payment formats were Cheque and Wire, both also outside the expected profile. There were two payments made to the same counterparty within a short time frame. KYC issues were noted, specifically that the ID document is expired and renewal is requested. 
+Decision: [to be completed by analyst]",1,ok,1,ok,1,"2 cited, all valid",1,ok,1,currency ok,1,payment format ok,1,ok,0,no counterparty account named in section 4,6,6 indicators marked Yes
+A0255868,gpt-4o-mini / prompt v4,0,"### 1. Alert summary
+This alert was triggered on 2022-09-07 due to rules R1 (Large transaction) and R3 (Fan-out). It includes 8 transactions with a total amount of EUR 34,644 [Computed facts].
+
+### 2. Activity compared with the customer profile
+- Alert-day total is 2.7 times the average expected business day amount [Computed facts].
+- All currencies used (EUR) are INSIDE the expected profile [Computed facts].
+- All payment formats used (Cheque, Credit Card) are INSIDE the expected profile [Computed facts].
+- There are 6 distinct counterparties involved in the transactions [Computed facts].
+
+### 3. Red-flag checklist
+
+| Indicator                                                              | Observed? | Evidence                                                                                     |
+|-----------------------------------------------------------------------|-----------|---------------------------------------------------------------------------------------------|
+| Alert-day total above an average expected business day                | Yes       | 2.7x [Computed facts]                                                                       |
+| Currencies outside expected profile                                     | No        | All currencies used (EUR) are INSIDE the expected profile [Computed facts]                 |
+| Payment formats outside expected profile                                | No        | All payment formats used (Cheque, Credit Card) are INSIDE the expected profile [Computed facts] |
+| Many counterparties in one day                                         | Yes       | 6 distinct counterparties [Computed facts]                                                  |
+| Several payments with the same counterparty within one hour           | Yes       | 2 payments within 19 min for counterparty 015643/8056DADA0 [T3542044, T3542045]; 2 payments within 25 min for counterparty 016643/80AC08420 [T3416117, T3416116] |
+| Same counterparty paid with different payment formats within one hour  | Yes       | Counterparty 015643/8056DADA0: Cheque and Credit Card [T3542044, T3542045]; Counterparty 016643/80AC08420: Cheque and Credit Card [T3416117, T3416116] |
+| Round amounts                                                         | No        | None [Computed facts]                                                                        |
+| Funds received and sent on the same day (pass-through)                | Cannot tell| Only outgoing transactions included [Computed facts]                                         |
+| KYC review overdue or documentation incomplete                          | Yes       | Issues noted: Source-of-funds documentation incomplete at last review [Computed facts]      |
+
+### 4. Information gaps and questions for the analyst
+- Purpose of payment: what were the payment(s) for? Name the transaction(s) concerned, at least the largest one [T3346505]. The transaction data does not contain a payment purpose, so this must be established by the analyst.
+- Counterparty: who is the counterparty and what is its relationship to the customer (supplier, client, related party, own account elsewhere)? Name the account(s) from the ""Counterparties to clarify"" line in the COMPUTED FACTS, with their transaction IDs: 011056/801FDFF70 [T3346505], 015643/8056DADA0 [T3542044, T3542045], 016643/80AC08420 [T3416117, T3416116].
+- Further checks on the nature of the transactions and the relationships with the counterparties may be necessary before deciding.
+
+### 5. Draft file note
+On 2022-09-07, the alert triggered due to a total amount of EUR 34,644, which is 2.7 times the average expected business day amount. There were 8 outgoing transactions involving 6 distinct counterparties. All transactions were in EUR and used either Cheque or Credit Card formats, which are inside the expected profile. There were multiple payments to the same counterparties within short timeframes, and KYC issues were noted regarding incomplete source-of-funds documentation. 
+Decision: [to be completed by analyst]",1,ok,1,ok,1,"5 cited, all valid",1,ok,1,currency ok,1,payment format ok,1,ok,1,"names 011056/801FDFF70, 015643/8056DADA0, 016643/80AC08420",5,5 indicators marked Yes

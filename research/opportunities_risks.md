@@ -1,5 +1,7 @@
 # Opportunities and risks: AI in Veldhaven's AML function
 
+> Compliance terms (Wwft, DNB, MLRO, KYC, UBO, AFC and others) are explained in the glossary at the end of the main `README.md`.
+
 ## Opportunities
 
 | # | Opportunity | Who benefits | Why it matters at a medium bank |
