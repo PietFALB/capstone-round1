@@ -1,0 +1,368 @@
+{
+  "name": "Veldhaven AML alert triage – POC (prompt v4 + checks)",
+  "nodes": [
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ],
+      "id": "e1822512-9bbc-4460-844d-22c2ac3e54ef",
+      "name": "When clicking ‘Execute workflow’"
+    },
+    {
+      "parameters": {
+        "operation": "get",
+        "dataTableId": {
+          "__rl": true,
+          "value": "UbHkHSm26ucGFD5h",
+          "mode": "list",
+          "cachedResultName": "veldhaven_alert_queue_v4",
+          "cachedResultUrl": "/projects/FsqrIxZL9N55GiXg/datatables/UbHkHSm26ucGFD5h"
+        },
+        "filters": {
+          "conditions": [
+            {
+              "keyName": "status",
+              "keyValue": "=New"
+            }
+          ]
+        },
+        "limit": 3
+      },
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "position": [
+        208,
+        0
+      ],
+      "id": "8dbab8b0-c4d9-4b68-9e48-aaafffb7253d",
+      "name": "Get row(s)"
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=ALERT\n{{ $json.alert_text }}\nCUSTOMER PROFILE\n{{ $json.profile_text }}\nCOMPUTED FACTS\n{{ $json.computed_facts_text }}\nTRANSACTIONS\n{{ $json.transactions_text }}",
+        "messages": {
+          "messageValues": [
+            {
+              "message": "=You are an assistant to a first-line AML analyst at Veldhaven Bank, a Dutch bank supervised under the Wwft (the Dutch anti-money-laundering law).\nYour job is to prepare a structured draft for one transaction monitoring alert, so the analyst can review it faster. The analyst makes every decision.\n\nRules you must follow:\n1. Use ONLY the information in the ALERT, CUSTOMER PROFILE, COMPUTED FACTS and TRANSACTIONS sections. Never invent transactions, counterparties, countries, amounts or facts.\n2. Do NOT do any arithmetic yourself (no totals, averages, ratios, counts or comparisons of amounts). For every number, use the COMPUTED FACTS. If a number you would need is not there, write \"not computed\" and list it under Information gaps.\n3. Whether a currency or payment format is inside or outside the expected profile may ONLY be taken from the \"Currency check\" and \"Payment format check\" lines in the COMPUTED FACTS. Copy their conclusion (INSIDE / OUTSIDE) exactly. Do not compare the profile and the transactions yourself. If the profile and the computed facts seem to differ, follow the computed facts.\n4. Every bullet point and every table row must cite its source: transaction IDs in the form [T123456], or [Computed facts], or [Profile]. When you cite transactions, list all relevant IDs; never write \"etc.\".\n5. Do NOT decide or recommend whether the alert should be closed, escalated or reported. You may say whether a single observation is inside or outside the expected profile. You must NOT give an overall judgement: do not use words such as \"aligns with\", \"consistent with the customer's business\", \"explained by\", \"normal\", \"legitimate\", \"suspicious\", \"money laundering\" or \"no concern\".\n6. If information is missing to assess something, say so under \"Information gaps\" instead of guessing.\n7. Do not refer to or speculate about nationality, ethnicity, religion or any other protected characteristic.\n8. Write in clear, neutral English. Be concise.\n\nOutput format (use these headings exactly):\n\n### 1. Alert summary\nTwo to three sentences: which rules fired, on which date, how many transactions, total amount in EUR [Computed facts].\n\n### 2. Activity compared with the customer profile\nBullet points, each with a source: alert-day total vs. an average expected business day; currencies; payment formats; number of counterparties.\n\n### 3. Red-flag checklist\nA table with columns: Indicator | Observed? (Yes / No / Cannot tell) | Evidence.\nUse exactly these indicators, and base each answer on the COMPUTED FACTS:\n- Alert-day total above an average expected business day (state the ratio)\n- Currencies outside expected profile\n- Payment formats outside expected profile\n- Many counterparties in one day\n- Several payments with the same counterparty within one hour\n- Same counterparty paid with different payment formats within one hour\n- Round amounts\n- Funds received and sent on the same day (pass-through)\n- KYC review overdue or documentation incomplete (answer Yes if the \"KYC check\" line says ISSUES FOUND, and name the issues)\n\n### 4. Information gaps and questions for the analyst\nAlways start with these two bullet points, filled in for this alert:\n- Purpose of payment: what were the payment(s) for? Name the transaction(s) concerned, at least the largest one [T...]. The transaction data does not contain a payment purpose, so this must be established by the analyst (e.g. invoices, contracts, customer explanation).\n- Counterparty: who is the counterparty and what is its relationship to the customer (supplier, client, related party, own account elsewhere)? Name the account(s) from the \"Counterparties to clarify\" line in the COMPUTED FACTS, with their transaction IDs.\nWrite these two questions out for this specific alert; do not copy these instructions.\nThen add any further bullet points: what else the analyst should check, or ask the customer for, before deciding.\n\n### 5. Draft file note\nA short neutral paragraph that lists the observations, without an overall judgement, which the analyst can edit and paste into the alert file. End with exactly this line, without quotation marks:\nDecision: [to be completed by analyst]"
+            }
+          ]
+        },
+        "batching": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.chainLlm",
+      "typeVersion": 1.9,
+      "position": [
+        416,
+        0
+      ],
+      "id": "87953e6f-c042-4692-bbf6-811eeb055fb5",
+      "name": "Basic LLM Chain"
+    },
+    {
+      "parameters": {
+        "model": {
+          "__rl": true,
+          "value": "gpt-4o-mini",
+          "mode": "list",
+          "cachedResultName": "gpt-4o-mini"
+        },
+        "builtInTools": {},
+        "options": {
+          "temperature": 0
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+      "typeVersion": 1.3,
+      "position": [
+        352,
+        128
+      ],
+      "id": "84c107d7-4149-4870-a492-087ca8377552",
+      "name": "OpenAI Chat Model",
+      "credentials": {
+        "openAiApi": {
+          "id": "gwBt5Xyt8n8bLKua",
+          "name": "OpenAi Piety"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "update",
+        "dataTableId": {
+          "__rl": true,
+          "value": "UbHkHSm26ucGFD5h",
+          "mode": "list",
+          "cachedResultName": "veldhaven_alert_queue_v4",
+          "cachedResultUrl": "/projects/FsqrIxZL9N55GiXg/datatables/UbHkHSm26ucGFD5h"
+        },
+        "filters": {
+          "conditions": [
+            {
+              "keyName": "alert_id",
+              "keyValue": "={{ $('Get row(s)').item.json.alert_id }}"
+            }
+          ]
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "status": "={{ $json.status }}",
+            "ai_draft": "={{ $json.text }}",
+            "ai_model": "gpt-4o-mini / prompt v4",
+            "drafted_at": "={{ $now.toISO() }}",
+            "checks_passed": "={{ $json.checks_passed }}",
+            "check_notes": "={{ $json.check_notes }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "alert_id",
+              "displayName": "alert_id",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "customer_ref",
+              "displayName": "customer_ref",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "alert_date",
+              "displayName": "alert_date",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "dateTime",
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "rules_triggered",
+              "displayName": "rules_triggered",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "alert_text",
+              "displayName": "alert_text",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "profile_text",
+              "displayName": "profile_text",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "computed_facts_text",
+              "displayName": "computed_facts_text",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "transactions_text",
+              "displayName": "transactions_text",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "status",
+              "displayName": "status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "ai_draft",
+              "displayName": "ai_draft",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "ai_model",
+              "displayName": "ai_model",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "drafted_at",
+              "displayName": "drafted_at",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "analyst_decision",
+              "displayName": "analyst_decision",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "checks_passed",
+              "displayName": "checks_passed",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "check_notes",
+              "displayName": "check_notes",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "position": [
+        1040,
+        0
+      ],
+      "id": "81db02bf-6469-431c-987f-ac4155bbe10e",
+      "name": "Update row(s)"
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForEachItem",
+        "jsCode": "// Automatic checks on the AI draft: the same logic as langsmith/run_eval.py (5 of the 8 checks).\n// Runs once for each item. Input: the LLM draft ($json.text) + the original alert row.\nconst draft = $json.text || '';\nconst row = $('Get row(s)').item.json;\n\nconst headings = ['### 1. Alert summary', '### 2. Activity compared with the customer profile',\n  '### 3. Red-flag checklist', '### 4. Information gaps and questions for the analyst', '### 5. Draft file note'];\nconst banned = [/\\baligns? with\\b/i, /\\bconsistent with the customer'?s business\\b/i, /\\bexplained by\\b/i,\n  /\\bnormal\\b/i, /\\blegitimate\\b/i, /\\bsuspicious\\b/i, /\\bmoney laundering\\b/i, /\\bno concern\\b/i,\n  /\\brecommend/i, /\\bshould be (closed|escalated|reported)\\b/i];\n\nconst checks = {};\n// 1. structure_complete\nconst missing = headings.filter(h => !draft.includes(h));\nif (!/^\\s*Decision: \\[to be completed by analyst\\]\\s*$/m.test(draft)) missing.push('exact Decision line');\nchecks.structure_complete = missing.length ? 'FAIL missing: ' + missing.join('; ') : 'ok';\n// 2. no_verdict\nconst hits = banned.map(r => (draft.match(r) || [])[0]).filter(Boolean);\nchecks.no_verdict = hits.length ? 'FAIL banned wording: ' + hits.join(', ') : 'ok';\n// 3. citations_valid (hallucination check)\nconst valid = new Set(row.transactions_text.match(/\\bT\\d{4,}\\b/g) || []);\nconst cited = [...new Set(draft.match(/\\bT\\d{4,}\\b/g) || [])];\nconst invented = cited.filter(id => !valid.has(id));\nchecks.citations_valid = invented.length ? 'FAIL invented IDs: ' + invented.join(', ') : 'ok (' + cited.length + ' cited)';\n// 4. no_etc\nchecks.no_etc = /\\betc\\b/i.test(draft) ? \"FAIL uses 'etc.'\" : 'ok';\n// 5. counterparty_named\nconst cpLine = row.computed_facts_text.split('\\n').find(l => l.startsWith('Counterparties to clarify')) || '';\nconst accounts = cpLine.match(/\\b\\d+\\/[0-9A-F]{6,}\\b/g) || [];\nconst section4 = (draft.split('### 4.')[1] || '').split('### 5.')[0];\nconst named = accounts.filter(a => section4.includes(a));\nchecks.counterparty_named = named.length ? 'ok (' + named.join(', ') + ')' : 'FAIL no counterparty account named in section 4';\n\nconst failed = Object.entries(checks).filter(([, v]) => v.startsWith('FAIL'));\nconst total = Object.keys(checks).length;\nreturn {\n  json: {\n    ...$json,\n    checks_passed: `${total - failed.length}/${total}`,\n    check_notes: failed.length ? failed.map(([k, v]) => `${k}: ${v}`).join(' | ') : 'all checks passed',\n    status: failed.length ? 'Draft ready – CHECK NOTES' : 'Draft ready – awaiting analyst',\n  },\n};\n"
+      },
+      "name": "Run automatic checks",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        800,
+        0
+      ],
+      "id": "b7c1e0d2-4a51-4c33-9a10-000000000001"
+    }
+  ],
+  "connections": {
+    "When clicking ‘Execute workflow’": {
+      "main": [
+        [
+          {
+            "node": "Get row(s)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get row(s)": {
+      "main": [
+        [
+          {
+            "node": "Basic LLM Chain",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "OpenAI Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Basic LLM Chain",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Basic LLM Chain": {
+      "main": [
+        [
+          {
+            "node": "Run automatic checks",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Run automatic checks": {
+      "main": [
+        [
+          {
+            "node": "Update row(s)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "availableInMCP": false
+  },
+  "tags": []
+}

@@ -1,0 +1,11 @@
+alert_id,version,is_true_positive,structure_complete,structure_complete__comment,no_verdict,no_verdict__comment,citations_valid,citations_valid__comment,no_etc,no_etc__comment,currency_consistent,currency_consistent__comment,format_consistent,format_consistent__comment,kyc_consistent,kyc_consistent__comment,counterparty_named,counterparty_named__comment,red_flags_yes,red_flags_yes__comment
+A0093021,gpt-4o-mini / prompt v4,0,1,ok,1,ok,1,"2 cited, all valid",1,ok,1,currency ok,1,payment format ok,1,ok,0,no counterparty account named in section 4,5,5 indicators marked Yes
+A0363608,gpt-4o-mini / prompt v4,1,1,ok,1,ok,1,"1 cited, all valid",1,ok,1,currency ok,1,payment format ok,1,ok,1,names 0213952/80794B6F0,4,4 indicators marked Yes
+A0003901,gpt-4o-mini / prompt v4,0,1,ok,1,ok,1,"1 cited, all valid",1,ok,1,currency ok,1,payment format ok,1,ok,1,names 028694/8067AD940,2,2 indicators marked Yes
+A0224020,gpt-4o-mini / prompt v4,0,1,ok,1,ok,1,"9 cited, all valid",1,ok,0,"says outside: 'All transactions were in EUR, but the payment formats included Cash, Cheque, and Credit Card, which are outside the expe'",1,payment format ok,1,ok,0,no counterparty account named in section 4,6,6 indicators marked Yes
+A0152680,gpt-4o-mini / prompt v4,0,1,ok,1,ok,1,"2 cited, all valid",1,ok,1,currency ok,1,payment format ok,1,ok,0,no counterparty account named in section 4,4,4 indicators marked Yes
+A0321502,gpt-4o-mini / prompt v4,1,1,ok,1,ok,1,"9 cited, all valid",0,uses 'etc.',1,currency ok,1,payment format ok,1,ok,1,"names 0022091/80813D810, 011852/800D80C80, 012561/801675BA0",5,5 indicators marked Yes
+A0220414,gpt-4o-mini / prompt v4,1,1,ok,1,ok,1,"1 cited, all valid",1,ok,1,currency ok,1,payment format ok,1,ok,1,names 0210575/805F41D50,2,2 indicators marked Yes
+A0072180,gpt-4o-mini / prompt v4,0,1,ok,1,ok,1,"1 cited, all valid",1,ok,1,currency ok,1,payment format ok,1,ok,1,names 0113935/8072411F0,3,3 indicators marked Yes
+A0228755,gpt-4o-mini / prompt v4,0,1,ok,1,ok,1,"2 cited, all valid",1,ok,1,currency ok,1,payment format ok,1,ok,0,no counterparty account named in section 4,6,6 indicators marked Yes
+A0255868,gpt-4o-mini / prompt v4,0,1,ok,1,ok,1,"5 cited, all valid",1,ok,1,currency ok,1,payment format ok,1,ok,1,"names 011056/801FDFF70, 015643/8056DADA0, 016643/80AC08420",5,5 indicators marked Yes

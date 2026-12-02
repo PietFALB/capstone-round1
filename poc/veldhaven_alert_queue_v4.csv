@@ -1,0 +1,326 @@
+alert_id,customer_ref,alert_date,rules_triggered,alert_text,profile_text,computed_facts_text,transactions_text,status,ai_draft,ai_model,drafted_at,analyst_decision,checks_passed,check_notes
+A0093021,VH-C0049,2022-09-02,"R1, R2","Alert ID: A0093021
+Alert date: 2022-09-02
+Customer reference: VH-C0049
+Rules triggered: R1 Large transaction (>= EUR 10,000); R2 Cash/crypto payment (>= EUR 3,000)
+Number of transactions in alert: 2
+Total amount in alert (EUR, approx.): 89,189.21","Segment: SME
+Business activity / occupation: Software consultancy that accepts payment in crypto-assets
+Customer since: 2018
+Risk rating: Low
+Expected monthly volume (EUR): 83,500
+Expected payment formats: Credit Card, Cheque
+Expected currencies: EUR
+Last KYC review: 2021 (overdue: no)
+KYC notes: Software consultancy that accepts payment in crypto-assets. Source of funds: shareholder capital and revenue. Source-of-funds documentation incomplete at last review. Adverse media screening: no hits.","Transactions in alert: 2 (2 outgoing, 0 incoming)
+Total amount in alert: EUR 89,189
+Expected monthly volume: EUR 83,500 = about EUR 3,976 per business day (21 days)
+Alert-day total compared with an average expected business day: 22.4x
+Distinct counterparties: 1
+Amount by currency (EUR approx.): BTC 2 txns EUR 89,189
+Amount by payment format (EUR approx.): Bitcoin 2 txns EUR 89,189
+Currency check: OUTSIDE the expected profile: BTC [T1439048, T1439049]; inside: none (expected: EUR)
+Payment format check: OUTSIDE the expected profile: Bitcoin [T1439048, T1439049]; inside: none (expected: Credit Card, Cheque)
+Several payments with the same counterparty within one hour: 0126/814573D01: 2 payments within 0 min, formats Bitcoin [T1439048, T1439049]
+Round amounts (exact multiples of 1,000 in original currency): none
+Largest transaction: T1439048 EUR 75,334 (Bitcoin, Bitcoin)
+Pass-through (in and out on the same day): cannot be assessed from this alert: only outgoing transactions included
+KYC check: ISSUES FOUND; review overdue: no; issues noted in KYC file: Source-of-funds documentation incomplete at last review.
+Counterparties to clarify (largest amounts first): 0126/814573D01 EUR 89,189 in 2 txn(s) [T1439048, T1439049]","ID | Time | Direction | Counterparty account | Amount | Currency | Approx. EUR | Format | Rule(s)
+T1439048 | 2022-09-02 09:46 | OUT | 0126/814573D01 | 3.86 | Bitcoin | 75,333.86 | Bitcoin | R1,R2
+T1439049 | 2022-09-02 09:46 | OUT | 0126/814573D01 | 0.71 | Bitcoin | 13,855.35 | Bitcoin | R1,R2",New,,,,,,
+A0363608,VH-C0057,2022-09-13,R1,"Alert ID: A0363608
+Alert date: 2022-09-13
+Customer reference: VH-C0057
+Rules triggered: R1 Large transaction (>= EUR 10,000)
+Number of transactions in alert: 1
+Total amount in alert (EUR, approx.): 13,749.45","Segment: Retail
+Business activity / occupation: Retail customer, self-employed IT consultant
+Customer since: 2021
+Risk rating: Low
+Expected monthly volume (EUR): 23,300
+Expected payment formats: Credit Card, Wire
+Expected currencies: EUR
+Last KYC review: 2022 (overdue: no)
+KYC notes: Retail customer, self-employed IT consultant. Source of funds: inheritance (documented). Adverse media screening: no hits. Source-of-funds documentation incomplete at last review.","Transactions in alert: 1 (1 outgoing, 0 incoming)
+Total amount in alert: EUR 13,749
+Expected monthly volume: EUR 23,300 = about EUR 1,110 per business day (21 days)
+Alert-day total compared with an average expected business day: 12.4x
+Distinct counterparties: 1
+Amount by currency (EUR approx.): USD 1 txns EUR 13,749
+Amount by payment format (EUR approx.): ACH 1 txns EUR 13,749
+Currency check: OUTSIDE the expected profile: USD [T4550056]; inside: none (expected: EUR)
+Payment format check: OUTSIDE the expected profile: ACH [T4550056]; inside: none (expected: Credit Card, Wire)
+Several payments with the same counterparty within one hour: none
+Round amounts (exact multiples of 1,000 in original currency): none
+Largest transaction: T4550056 EUR 13,749 (ACH, US Dollar)
+Pass-through (in and out on the same day): cannot be assessed from this alert: only outgoing transactions included
+KYC check: ISSUES FOUND; review overdue: no; issues noted in KYC file: Source-of-funds documentation incomplete at last review.
+Counterparties to clarify (largest amounts first): 0213952/80794B6F0 EUR 13,749 in 1 txn(s) [T4550056]","ID | Time | Direction | Counterparty account | Amount | Currency | Approx. EUR | Format | Rule(s)
+T4550056 | 2022-09-13 10:05 | OUT | 0213952/80794B6F0 | 13,749.45 | US Dollar | 13,749.45 | ACH | R1",New,,,,,,
+A0003901,VH-C0054,2022-09-01,R1,"Alert ID: A0003901
+Alert date: 2022-09-01
+Customer reference: VH-C0054
+Rules triggered: R1 Large transaction (>= EUR 10,000)
+Number of transactions in alert: 1
+Total amount in alert (EUR, approx.): 13,489.20","Segment: Retail
+Business activity / occupation: Retail customer, recently sold a residential property
+Customer since: 2014
+Risk rating: Medium
+Expected monthly volume (EUR): 64,200
+Expected payment formats: Cheque
+Expected currencies: USD
+Last KYC review: 2021 (overdue: no)
+KYC notes: Retail customer, recently sold a residential property. Source of funds: proceeds of property sale. Previous alert in 2020 closed: one-off payment explained with documents. Source-of-funds documentation incomplete at last review.","Transactions in alert: 1 (1 outgoing, 0 incoming)
+Total amount in alert: EUR 13,489
+Expected monthly volume: EUR 64,200 = about EUR 3,057 per business day (21 days)
+Alert-day total compared with an average expected business day: 4.4x
+Distinct counterparties: 1
+Amount by currency (EUR approx.): USD 1 txns EUR 13,489
+Amount by payment format (EUR approx.): Cheque 1 txns EUR 13,489
+Currency check: all currencies used (USD) are INSIDE the expected profile (expected: USD)
+Payment format check: all payment formats used (Cheque) are INSIDE the expected profile (expected: Cheque)
+Several payments with the same counterparty within one hour: none
+Round amounts (exact multiples of 1,000 in original currency): none
+Largest transaction: T598023 EUR 13,489 (Cheque, US Dollar)
+Pass-through (in and out on the same day): cannot be assessed from this alert: only outgoing transactions included
+KYC check: ISSUES FOUND; review overdue: no; issues noted in KYC file: Source-of-funds documentation incomplete at last review.
+Counterparties to clarify (largest amounts first): 028694/8067AD940 EUR 13,489 in 1 txn(s) [T598023]","ID | Time | Direction | Counterparty account | Amount | Currency | Approx. EUR | Format | Rule(s)
+T598023 | 2022-09-01 08:31 | OUT | 028694/8067AD940 | 13,489.20 | US Dollar | 13,489.20 | Cheque | R1",New,,,,,,
+A0224020,VH-C0022,2022-09-06,R3,"Alert ID: A0224020
+Alert date: 2022-09-06
+Customer reference: VH-C0022
+Rules triggered: R3 Fan-out (pays >= 5 different accounts in one day)
+Number of transactions in alert: 9
+Total amount in alert (EUR, approx.): 10,569.12","Segment: SME
+Business activity / occupation: Construction company paying subcontractors
+Customer since: 2021
+Risk rating: Medium
+Expected monthly volume (EUR): 4,500
+Expected payment formats: Wire, ACH
+Expected currencies: EUR
+Last KYC review: 2021 (overdue: no)
+KYC notes: Construction company paying subcontractors. Source of funds: trade receivables. Customer provided invoices for large payments during last review. Expected activity not updated since onboarding.","Transactions in alert: 9 (9 outgoing, 0 incoming)
+Total amount in alert: EUR 10,569
+Expected monthly volume: EUR 4,500 = about EUR 214 per business day (21 days)
+Alert-day total compared with an average expected business day: 49.3x
+Distinct counterparties: 5
+Amount by currency (EUR approx.): EUR 9 txns EUR 10,569
+Amount by payment format (EUR approx.): Cheque 5 txns EUR 7,814; Credit Card 3 txns EUR 2,461; Cash 1 txns EUR 294
+Currency check: all currencies used (EUR) are INSIDE the expected profile (expected: EUR)
+Payment format check: OUTSIDE the expected profile: Cash, Cheque, Credit Card [T2777186, T2777185, T2805898, T2805897, T2805154, T3098340, T3098341, T3244732, T3244733]; inside: none (expected: Wire, ACH)
+Several payments with the same counterparty within one hour: 001669/800E7A7E0: 2 payments within 7 min, formats Cash, Cheque [T2777186, T2777185] | 0217959/8071331F0: 2 payments within 1 min, formats Cheque, Credit Card [T3244732, T3244733] | 024144/801AEBE10: 2 payments within 8 min, formats Cheque, Credit Card [T3098340, T3098341] | 029069/8040B0040: 2 payments within 4 min, formats Cheque, Credit Card [T2805898, T2805897]
+Round amounts (exact multiples of 1,000 in original currency): none
+Largest transaction: T2805154 EUR 7,059 (Cheque, Euro)
+Pass-through (in and out on the same day): cannot be assessed from this alert: only outgoing transactions included
+KYC check: ISSUES FOUND; review overdue: no; issues noted in KYC file: Expected activity not updated since onboarding.
+Counterparties to clarify (largest amounts first): 023/8001B7920 EUR 7,059 in 1 txn(s) [T2805154]; 0217959/8071331F0 EUR 2,543 in 2 txn(s) [T3244732, T3244733]; 001669/800E7A7E0 EUR 523 in 2 txn(s) [T2777186, T2777185]","ID | Time | Direction | Counterparty account | Amount | Currency | Approx. EUR | Format | Rule(s)
+T2777186 | 2022-09-06 00:03 | OUT | 001669/800E7A7E0 | 294.22 | Euro | 294.22 | Cash | R3
+T2777185 | 2022-09-06 00:10 | OUT | 001669/800E7A7E0 | 229.18 | Euro | 229.18 | Cheque | R3
+T2805898 | 2022-09-06 01:15 | OUT | 029069/8040B0040 | 191.73 | Euro | 191.73 | Credit Card | R3
+T2805897 | 2022-09-06 01:19 | OUT | 029069/8040B0040 | 35.15 | Euro | 35.15 | Cheque | R3
+T2805154 | 2022-09-06 01:25 | OUT | 023/8001B7920 | 7,058.71 | Euro | 7,058.71 | Cheque | R3
+T3098340 | 2022-09-06 16:08 | OUT | 024144/801AEBE10 | 87.15 | Euro | 87.15 | Cheque | R3
+T3098341 | 2022-09-06 16:16 | OUT | 024144/801AEBE10 | 129.57 | Euro | 129.57 | Credit Card | R3
+T3244732 | 2022-09-06 23:53 | OUT | 0217959/8071331F0 | 403.77 | Euro | 403.77 | Cheque | R3
+T3244733 | 2022-09-06 23:54 | OUT | 0217959/8071331F0 | 2,139.64 | Euro | 2,139.64 | Credit Card | R3",New,,,,,,
+A0152680,VH-C0013,2022-09-04,"R1, R2","Alert ID: A0152680
+Alert date: 2022-09-04
+Customer reference: VH-C0013
+Rules triggered: R1 Large transaction (>= EUR 10,000); R2 Cash/crypto payment (>= EUR 3,000)
+Number of transactions in alert: 2
+Total amount in alert (EUR, approx.): 1,357,526.94","Segment: SME
+Business activity / occupation: Commodity trading company
+Customer since: 2014
+Risk rating: Medium
+Expected monthly volume (EUR): 2,244,100
+Expected payment formats: Cheque, Credit Card
+Expected currencies: EUR
+Last KYC review: 2020 (overdue: no)
+KYC notes: Commodity trading company. Source of funds: shareholder capital and revenue. Customer provided invoices for large payments during last review. UBO identified and verified.","Transactions in alert: 2 (2 outgoing, 0 incoming)
+Total amount in alert: EUR 1,357,527
+Expected monthly volume: EUR 2,244,100 = about EUR 106,862 per business day (21 days)
+Alert-day total compared with an average expected business day: 12.7x
+Distinct counterparties: 1
+Amount by currency (EUR approx.): BTC 2 txns EUR 1,357,527
+Amount by payment format (EUR approx.): Bitcoin 2 txns EUR 1,357,527
+Currency check: OUTSIDE the expected profile: BTC [T2281226, T2281225]; inside: none (expected: EUR)
+Payment format check: OUTSIDE the expected profile: Bitcoin [T2281226, T2281225]; inside: none (expected: Cheque, Credit Card)
+Several payments with the same counterparty within one hour: 0154043/81443F991: 2 payments within 19 min, formats Bitcoin [T2281226, T2281225]
+Round amounts (exact multiples of 1,000 in original currency): none
+Largest transaction: T2281225 EUR 1,100,126 (Bitcoin, Bitcoin)
+Pass-through (in and out on the same day): cannot be assessed from this alert: only outgoing transactions included
+KYC check: no issues found; review overdue: no; issues noted in KYC file: none
+Counterparties to clarify (largest amounts first): 0154043/81443F991 EUR 1,357,527 in 2 txn(s) [T2281226, T2281225]","ID | Time | Direction | Counterparty account | Amount | Currency | Approx. EUR | Format | Rule(s)
+T2281226 | 2022-09-04 23:01 | OUT | 0154043/81443F991 | 13.20 | Bitcoin | 257,401.23 | Bitcoin | R1,R2
+T2281225 | 2022-09-04 23:20 | OUT | 0154043/81443F991 | 56.42 | Bitcoin | 1,100,125.71 | Bitcoin | R1,R2",New,,,,,,
+A0321502,VH-C0001,2022-09-09,"R1, R2, R3","Alert ID: A0321502
+Alert date: 2022-09-09
+Customer reference: VH-C0001
+Rules triggered: R1 Large transaction (>= EUR 10,000); R2 Cash/crypto payment (>= EUR 3,000); R3 Fan-out (pays >= 5 different accounts in one day)
+Number of transactions in alert: 18
+Total amount in alert (EUR, approx.): 124,757.90","Segment: SME
+Business activity / occupation: Wholesale distributor paying multiple suppliers
+Customer since: 2013
+Risk rating: High
+Expected monthly volume (EUR): 1,212,600
+Expected payment formats: ACH, Cash, Cheque, Credit Card, Wire
+Expected currencies: EUR, GBP, USD
+Last KYC review: 2021 (overdue: no)
+KYC notes: Wholesale distributor paying multiple suppliers. Source of funds: bank financing and revenue. Relationship manager notes customer is expanding into new markets. Source-of-funds documentation incomplete at last review.","Transactions in alert: 18 (18 outgoing, 0 incoming)
+Total amount in alert: EUR 124,758
+Expected monthly volume: EUR 1,212,600 = about EUR 57,743 per business day (21 days)
+Alert-day total compared with an average expected business day: 2.2x
+Distinct counterparties: 9
+Amount by currency (EUR approx.): EUR 15 txns EUR 108,528; GBP 1 txns EUR 12,937; USD 2 txns EUR 3,293
+Amount by payment format (EUR approx.): ACH 3 txns EUR 68,181; Cheque 6 txns EUR 20,940; Cash 2 txns EUR 20,239; Credit Card 5 txns EUR 15,343; Wire 2 txns EUR 55
+Currency check: all currencies used (EUR, GBP, USD) are INSIDE the expected profile (expected: EUR, GBP, USD)
+Payment format check: all payment formats used (ACH, Cash, Cheque, Credit Card, Wire) are INSIDE the expected profile (expected: ACH, Cash, Cheque, Credit Card, Wire)
+Several payments with the same counterparty within one hour: 003045/802C8F9B0: 2 payments within 21 min, formats Cheque, Credit Card [T4435640, T4435641] | 004242/8042B73D0: 2 payments within 21 min, formats Cheque, Credit Card [T4725593, T4725591] | 011852/800D80C80: 2 payments within 19 min, formats ACH, Credit Card [T4821938, T4821937] | 012561/801675BA0: 2 payments within 15 min, formats Cash, Cheque [T4756336, T4756337] | 020/8002345B0: 3 payments within 19 min, formats Cash, Cheque, Wire [T4502478, T4502477, T4502476] | 023/8002EEC10: 2 payments within 2 min, formats ACH, Credit Card [T4448413, T4448414] | 023691/8110D9C20: 3 payments within 10 min, formats Cheque, Credit Card, Wire [T4677515, T4677513, T4677514]
+Round amounts (exact multiples of 1,000 in original currency): none
+Largest transaction: T4821938 EUR 55,056 (ACH, Euro)
+Pass-through (in and out on the same day): cannot be assessed from this alert: only outgoing transactions included
+KYC check: ISSUES FOUND; review overdue: no; issues noted in KYC file: Source-of-funds documentation incomplete at last review.
+Counterparties to clarify (largest amounts first): 011852/800D80C80 EUR 67,535 in 2 txn(s) [T4821938, T4821937]; 012561/801675BA0 EUR 35,412 in 2 txn(s) [T4756336, T4756337]; 0022091/80813D810 EUR 12,937 in 1 txn(s) [T3703299]","ID | Time | Direction | Counterparty account | Amount | Currency | Approx. EUR | Format | Rule(s)
+T4435640 | 2022-09-09 07:30 | OUT | 003045/802C8F9B0 | 2,553.66 | Euro | 2,553.66 | Cheque | R3
+T4435641 | 2022-09-09 07:51 | OUT | 003045/802C8F9B0 | 651.71 | Euro | 651.71 | Credit Card | R3
+T3703299 | 2022-09-09 08:10 | OUT | 0022091/80813D810 | 11,249.63 | UK Pound | 12,937.07 | ACH | R1,R3
+T4448413 | 2022-09-09 08:27 | OUT | 023/8002EEC10 | 301.88 | Euro | 301.88 | Credit Card | R3
+T4448414 | 2022-09-09 08:29 | OUT | 023/8002EEC10 | 187.58 | Euro | 187.58 | ACH | R3
+T4502478 | 2022-09-09 10:10 | OUT | 020/8002345B0 | 26.02 | Euro | 26.02 | Wire | R3
+T4502477 | 2022-09-09 10:19 | OUT | 020/8002345B0 | 633.60 | Euro | 633.60 | Cash | R3
+T4502476 | 2022-09-09 10:29 | OUT | 020/8002345B0 | 292.15 | Euro | 292.15 | Cheque | R3
+T4543907 | 2022-09-09 11:37 | OUT | 012004/808FCB7C0 | 580.17 | Euro | 580.17 | Cheque | R3
+T4677515 | 2022-09-09 16:48 | OUT | 023691/8110D9C20 | 28.81 | Euro | 28.81 | Wire | R3
+T4677513 | 2022-09-09 16:57 | OUT | 023691/8110D9C20 | 258.75 | Euro | 258.75 | Cheque | R3
+T4677514 | 2022-09-09 16:58 | OUT | 023691/8110D9C20 | 66.68 | Euro | 66.68 | Credit Card | R3
+T4725593 | 2022-09-09 18:35 | OUT | 004242/8042B73D0 | 1,844.42 | US Dollar | 1,844.42 | Credit Card | R3
+T4725591 | 2022-09-09 18:56 | OUT | 004242/8042B73D0 | 1,448.59 | US Dollar | 1,448.59 | Cheque | R3
+T4756336 | 2022-09-09 19:38 | OUT | 012561/801675BA0 | 15,806.90 | Euro | 15,806.90 | Cheque | R1,R3
+T4756337 | 2022-09-09 19:53 | OUT | 012561/801675BA0 | 19,605.16 | Euro | 19,605.16 | Cash | R1,R2,R3
+T4821938 | 2022-09-09 22:04 | OUT | 011852/800D80C80 | 55,056.47 | Euro | 55,056.47 | ACH | R1,R3
+T4821937 | 2022-09-09 22:23 | OUT | 011852/800D80C80 | 12,478.28 | Euro | 12,478.28 | Credit Card | R1,R3",New,,,,,,
+A0220414,VH-C0002,2022-09-06,R1,"Alert ID: A0220414
+Alert date: 2022-09-06
+Customer reference: VH-C0002
+Rules triggered: R1 Large transaction (>= EUR 10,000)
+Number of transactions in alert: 1
+Total amount in alert (EUR, approx.): 10,050.41","Segment: Retail
+Business activity / occupation: Retail customer, inherited funds from estate settlement
+Customer since: 2013
+Risk rating: Low
+Expected monthly volume (EUR): 53,500
+Expected payment formats: ACH
+Expected currencies: EUR
+Last KYC review: 2022 (overdue: no)
+KYC notes: Retail customer, inherited funds from estate settlement. Source of funds: inheritance (documented). Source-of-funds documentation incomplete at last review. Adverse media screening: no hits.","Transactions in alert: 1 (1 outgoing, 0 incoming)
+Total amount in alert: EUR 10,050
+Expected monthly volume: EUR 53,500 = about EUR 2,548 per business day (21 days)
+Alert-day total compared with an average expected business day: 3.9x
+Distinct counterparties: 1
+Amount by currency (EUR approx.): EUR 1 txns EUR 10,050
+Amount by payment format (EUR approx.): ACH 1 txns EUR 10,050
+Currency check: all currencies used (EUR) are INSIDE the expected profile (expected: EUR)
+Payment format check: all payment formats used (ACH) are INSIDE the expected profile (expected: ACH)
+Several payments with the same counterparty within one hour: none
+Round amounts (exact multiples of 1,000 in original currency): none
+Largest transaction: T2952532 EUR 10,050 (ACH, Euro)
+Pass-through (in and out on the same day): cannot be assessed from this alert: only outgoing transactions included
+KYC check: ISSUES FOUND; review overdue: no; issues noted in KYC file: Source-of-funds documentation incomplete at last review.
+Counterparties to clarify (largest amounts first): 0210575/805F41D50 EUR 10,050 in 1 txn(s) [T2952532]","ID | Time | Direction | Counterparty account | Amount | Currency | Approx. EUR | Format | Rule(s)
+T2952532 | 2022-09-06 08:54 | OUT | 0210575/805F41D50 | 10,050.41 | Euro | 10,050.41 | ACH | R1",New,,,,,,
+A0072180,VH-C0008,2022-09-02,R1,"Alert ID: A0072180
+Alert date: 2022-09-02
+Customer reference: VH-C0008
+Rules triggered: R1 Large transaction (>= EUR 10,000)
+Number of transactions in alert: 1
+Total amount in alert (EUR, approx.): 16,159.54","Segment: Retail
+Business activity / occupation: Retail customer, inherited funds from estate settlement
+Customer since: 2012
+Risk rating: Low
+Expected monthly volume (EUR): 8,100
+Expected payment formats: Credit Card, ACH
+Expected currencies: EUR
+Last KYC review: 2021 (overdue: no)
+KYC notes: Retail customer, inherited funds from estate settlement. Source of funds: inheritance (documented). Customer informed the bank in advance about a large expected transfer. Expected activity not updated since onboarding.","Transactions in alert: 1 (1 outgoing, 0 incoming)
+Total amount in alert: EUR 16,160
+Expected monthly volume: EUR 8,100 = about EUR 386 per business day (21 days)
+Alert-day total compared with an average expected business day: 41.9x
+Distinct counterparties: 1
+Amount by currency (EUR approx.): EUR 1 txns EUR 16,160
+Amount by payment format (EUR approx.): Cheque 1 txns EUR 16,160
+Currency check: all currencies used (EUR) are INSIDE the expected profile (expected: EUR)
+Payment format check: OUTSIDE the expected profile: Cheque [T1554035]; inside: none (expected: Credit Card, ACH)
+Several payments with the same counterparty within one hour: none
+Round amounts (exact multiples of 1,000 in original currency): none
+Largest transaction: T1554035 EUR 16,160 (Cheque, Euro)
+Pass-through (in and out on the same day): cannot be assessed from this alert: only outgoing transactions included
+KYC check: ISSUES FOUND; review overdue: no; issues noted in KYC file: Expected activity not updated since onboarding.
+Counterparties to clarify (largest amounts first): 0113935/8072411F0 EUR 16,160 in 1 txn(s) [T1554035]","ID | Time | Direction | Counterparty account | Amount | Currency | Approx. EUR | Format | Rule(s)
+T1554035 | 2022-09-02 13:36 | OUT | 0113935/8072411F0 | 16,159.54 | Euro | 16,159.54 | Cheque | R1",New,,,,,,
+A0228755,VH-C0012,2022-09-07,R1,"Alert ID: A0228755
+Alert date: 2022-09-07
+Customer reference: VH-C0012
+Rules triggered: R1 Large transaction (>= EUR 10,000)
+Number of transactions in alert: 2
+Total amount in alert (EUR, approx.): 60,324.54","Segment: Retail
+Business activity / occupation: Retail customer, self-employed IT consultant
+Customer since: 2016
+Risk rating: Medium
+Expected monthly volume (EUR): 19,300
+Expected payment formats: ACH, Credit Card
+Expected currencies: EUR
+Last KYC review: 2022 (overdue: no)
+KYC notes: Retail customer, self-employed IT consultant. Source of funds: self-employment income. ID document expired, renewal requested. ID verified.","Transactions in alert: 2 (2 outgoing, 0 incoming)
+Total amount in alert: EUR 60,325
+Expected monthly volume: EUR 19,300 = about EUR 919 per business day (21 days)
+Alert-day total compared with an average expected business day: 65.6x
+Distinct counterparties: 1
+Amount by currency (EUR approx.): USD 2 txns EUR 60,325
+Amount by payment format (EUR approx.): Cheque 1 txns EUR 46,363; Wire 1 txns EUR 13,961
+Currency check: OUTSIDE the expected profile: USD [T3724936, T3724933]; inside: none (expected: EUR)
+Payment format check: OUTSIDE the expected profile: Cheque, Wire [T3724936, T3724933]; inside: none (expected: ACH, Credit Card)
+Several payments with the same counterparty within one hour: 0017753/80AF72970: 2 payments within 8 min, formats Cheque, Wire [T3724936, T3724933]
+Round amounts (exact multiples of 1,000 in original currency): none
+Largest transaction: T3724933 EUR 46,363 (Cheque, US Dollar)
+Pass-through (in and out on the same day): cannot be assessed from this alert: only outgoing transactions included
+KYC check: ISSUES FOUND; review overdue: no; issues noted in KYC file: ID document expired, renewal requested.
+Counterparties to clarify (largest amounts first): 0017753/80AF72970 EUR 60,325 in 2 txn(s) [T3724936, T3724933]","ID | Time | Direction | Counterparty account | Amount | Currency | Approx. EUR | Format | Rule(s)
+T3724936 | 2022-09-07 23:42 | OUT | 0017753/80AF72970 | 13,961.05 | US Dollar | 13,961.05 | Wire | R1
+T3724933 | 2022-09-07 23:50 | OUT | 0017753/80AF72970 | 46,363.49 | US Dollar | 46,363.49 | Cheque | R1",New,,,,,,
+A0255868,VH-C0027,2022-09-07,"R1, R3","Alert ID: A0255868
+Alert date: 2022-09-07
+Customer reference: VH-C0027
+Rules triggered: R1 Large transaction (>= EUR 10,000); R3 Fan-out (pays >= 5 different accounts in one day)
+Number of transactions in alert: 8
+Total amount in alert (EUR, approx.): 34,644.10","Segment: SME
+Business activity / occupation: Food import/export company paying growers and transporters
+Customer since: 2013
+Risk rating: Medium
+Expected monthly volume (EUR): 273,400
+Expected payment formats: Cheque, Credit Card
+Expected currencies: EUR
+Last KYC review: 2021 (overdue: no)
+KYC notes: Food import/export company paying growers and transporters. Source of funds: trade receivables. Source-of-funds documentation incomplete at last review. Adverse media screening: no hits.","Transactions in alert: 8 (8 outgoing, 0 incoming)
+Total amount in alert: EUR 34,644
+Expected monthly volume: EUR 273,400 = about EUR 13,019 per business day (21 days)
+Alert-day total compared with an average expected business day: 2.7x
+Distinct counterparties: 6
+Amount by currency (EUR approx.): EUR 8 txns EUR 34,644
+Amount by payment format (EUR approx.): Cheque 4 txns EUR 33,772; Credit Card 4 txns EUR 872
+Currency check: all currencies used (EUR) are INSIDE the expected profile (expected: EUR)
+Payment format check: all payment formats used (Cheque, Credit Card) are INSIDE the expected profile (expected: Cheque, Credit Card)
+Several payments with the same counterparty within one hour: 015643/8056DADA0: 2 payments within 19 min, formats Cheque, Credit Card [T3542044, T3542045] | 016643/80AC08420: 2 payments within 25 min, formats Cheque, Credit Card [T3416117, T3416116]
+Round amounts (exact multiples of 1,000 in original currency): none
+Largest transaction: T3346505 EUR 31,564 (Cheque, Euro)
+Pass-through (in and out on the same day): cannot be assessed from this alert: only outgoing transactions included
+KYC check: ISSUES FOUND; review overdue: no; issues noted in KYC file: Source-of-funds documentation incomplete at last review.
+Counterparties to clarify (largest amounts first): 011056/801FDFF70 EUR 31,564 in 1 txn(s) [T3346505]; 015643/8056DADA0 EUR 1,115 in 2 txn(s) [T3542044, T3542045]; 016643/80AC08420 EUR 1,087 in 2 txn(s) [T3416117, T3416116]","ID | Time | Direction | Counterparty account | Amount | Currency | Approx. EUR | Format | Rule(s)
+T3259449 | 2022-09-07 00:07 | OUT | 026818/80BAC5D00 | 5.99 | Euro | 5.99 | Credit Card | R3
+T3346447 | 2022-09-07 04:15 | OUT | 021918/801C62DB0 | 270.10 | Euro | 270.10 | Credit Card | R3
+T3346505 | 2022-09-07 04:22 | OUT | 011056/801FDFF70 | 31,563.71 | Euro | 31,563.71 | Cheque | R1,R3
+T3416117 | 2022-09-07 07:33 | OUT | 016643/80AC08420 | 259.48 | Euro | 259.48 | Credit Card | R3
+T3416116 | 2022-09-07 07:58 | OUT | 016643/80AC08420 | 827.33 | Euro | 827.33 | Cheque | R3
+T3542044 | 2022-09-07 14:07 | OUT | 015643/8056DADA0 | 778.77 | Euro | 778.77 | Cheque | R3
+T3542045 | 2022-09-07 14:26 | OUT | 015643/8056DADA0 | 336.25 | Euro | 336.25 | Credit Card | R3
+T3660047 | 2022-09-07 20:19 | OUT | 023/80B6A27E0 | 602.47 | Euro | 602.47 | Cheque | R3",New,,,,,,
