@@ -7,7 +7,7 @@
 
 > Veldhaven Bank is an invented company. All data in this repo is public synthetic data (IBM AML dataset) or generated synthetic data. There is no real customer or personal data.
 
-**Dashboard (Tableau Public):** TODO link
+**Dashboard (Tableau Public):** [Veldhaven Bank: AML alert review, where the analyst time goes](https://public.tableau.com/app/profile/pieter.albrecht/viz/VeldhavenAMLalertdashboard/VeldhavenBankAMLalertreviewwheretheanalysttimegoes)
 **Short on time? Read in this order:** this README → `dashboard/` → `n8n/workflow_documentation.md` → `langsmith/README.md` → `cost_estimation/cost_analysis.md`
 
 ## The pitch in one paragraph

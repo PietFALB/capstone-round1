@@ -19,7 +19,7 @@
 ## B. Feedback received (2 Dec 2026, provisional score 84/100 + up to 7)
 
 - **Research (19/20):** real Dutch sources and own analysis; risks linked to checks. Fix: licence TODO in `data/README.md` → **done** (CDLA-Sharing-1.0).
-- **Dashboard (21/25):** clear story, conclusion-style titles, honest about the false-positive rate. To improve: leftover "Category" headers, cut-off date labels, squashed threshold chart; link reported as TODO (the link is in `README.md` and `dashboard/dashboard_documentation.md` as of the final push; to be re-checked).
+- **Dashboard (21/25):** clear story, conclusion-style titles, honest about the false-positive rate. To improve: leftover "Category" headers, cut-off date labels, squashed threshold chart; Tableau link was still TODO → **done** (added to `README.md` and `dashboard/dashboard_documentation.md`).
 - **POC + LangSmith (21/25):** testing rated among the best in the group (deterministic checks, hidden labels, explained failures, measured cost). To improve: the n8n workflow is simple, there is no screenshot of a run, and prompt v4 ran only in Python, not in n8n.
 - **Cost/timeline (15/15)** and **submission (8 + pending)**: complete; finish this decision file.
 - **Suggestions:** use "number of rules fired" for queue priority and as a computed fact; show the red-flag result (3.7 real vs 4.4 false) on the dashboard; consider free self-hosted n8n Community Edition for the pilot; question whether rule R2 (cash/crypto, 0.4 per 1,000 alerts) is needed or deserves a shorter template.

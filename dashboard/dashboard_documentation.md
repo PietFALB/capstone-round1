@@ -1,6 +1,6 @@
 # Dashboard documentation
 
-**Tableau Public link:** TODO
+**Tableau Public link:** [Veldhaven Bank: AML alert review, where the analyst time goes](https://public.tableau.com/app/profile/pieter.albrecht/viz/VeldhavenAMLalertdashboard/VeldhavenBankAMLalertreviewwheretheanalysttimegoes)
 **Workbook:** `dashboard.twbx` (if download was blocked: the workbook is available via the public link)
 **Screenshot:** `dashboard_screenshot.png`
 **Audience:** Chleo (CEO), Head of AFC (anti-financial crime) / MLRO
