@@ -7,3 +7,6 @@ __pycache__/
 # Raw Kaggle files are too large for GitHub; see data/README.md
 data/raw/*
 !data/raw/.gitkeep
+
+# MVP decision log (local demo output)
+mvp/decisions.csv
