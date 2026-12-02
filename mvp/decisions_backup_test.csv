@@ -1,0 +1,3 @@
+alert_id,decision,analyst,decided_at,ai_draft_used,checks_passed,prompt_version,model,file_note
+A0321502,Escalate to MLRO,P.F. ALbrecht,2026-12-02T09:04:12+00:00,yes,8/8,v4,gpt-4o-mini,"On 2022-09-09, an alert was triggered due to rules R1, R2, and R3. The alert contains 18 outgoing transactions totaling EUR 124,758. The alert-day total is 2.2 times the average expected business day. All currencies and payment formats used are inside the expected profile. There are 9 distinct counterparties, and several payments were made to the same counterparty within one hour using different payment formats. KYC issues were noted, specifically that source-of-funds documentation is incomplete. 
+Decision: Escalate to MLRO."
