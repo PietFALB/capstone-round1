@@ -22,6 +22,8 @@
 
 ## 2. Phases and timeline (Veldhaven)
 
+Mapped to the standard POC → Pilot → Full deployment sequence: the POC is already done (Round 1–2: n8n POC and MVP); Discovery and Prototype harden it, phase 2 is the **Pilot**, phase 3 Rollout is **Full deployment**.
+
 | Phase | Weeks | Dates (*if kick-off 11 Jan 2027*) | What happens | Gate at the end |
 |---|---|---|---|---|
 | **0. Discovery** | 1–2 | 11–22 Jan | Map the alert process with the Head of AFC and the MLRO. Confirm data access (read-only export from the monitoring system). Start the DPIA. Sign DPAs, set up EU projects | — |

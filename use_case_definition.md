@@ -79,7 +79,7 @@ Measured in the pilot (`strategic_plan.md`), against the current process:
 
 | Round 1 | Round 2 |
 |---|---|
-| Use case chosen: AML alert triage assistant (`research/use_cases.md`) | **Kept** (decision KEEP, `feedback/round1_decision.md`; instructor feedback still to be received) |
+| Use case chosen: AML alert triage assistant (`research/use_cases.md`) | **Kept** (decision KEEP, `feedback/round1_decision.md`; Round 1 scored 84/100; feedback points fixed) |
 | Industry figure: 90–95% false positives | Own measurement: 99.4%, plus the threshold experiment showing why fewer alerts is not the answer |
 | Prompt v1: the AI read raw transactions and reasoned itself | Prompt v4: Python computes all facts; the AI only describes; automatic checks verify. Errors found in v1–v3 are documented in `n8n/workflow_documentation.md` |
 | POC in n8n with one prompt | POC on prompt v4 + LangSmith monitoring with 8 checks + a working MVP for analysts (`mvp/`) |

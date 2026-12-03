@@ -32,6 +32,8 @@ The workflow keeps its state per review in a checkpointer (one thread per alert 
 
 **Demo video (2 min):** [https://youtu.be/uSnB4lCt83E](https://youtu.be/uSnB4lCt83E): alert A0133408 (fan-in), live draft with 8/8 checks passed, an incomplete save refused, decision logged.
 
+**Live app:** [https://capstone-round1-aoyypzoc6dz94aqvtvk5bu.streamlit.app](https://capstone-round1-aoyypzoc6dz94aqvtvk5bu.streamlit.app), hosted on Streamlit Community Cloud from this repo (`mvp/app.py`). The OpenAI key sits in Streamlit secrets with a separate, budget-capped key; decisions saved there reset when the app restarts.
+
 ## Run it
 
 ```bash

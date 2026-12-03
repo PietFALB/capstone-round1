@@ -9,6 +9,8 @@
 
 **Dashboard (Tableau Public):** [Veldhaven Bank: AML alert review, where the analyst time goes](https://public.tableau.com/app/profile/pieter.albrecht/viz/VeldhavenAMLalertdashboard/VeldhavenBankAMLalertreviewwheretheanalysttimegoes)
 **MVP demo video (2 min):** [https://youtu.be/uSnB4lCt83E](https://youtu.be/uSnB4lCt83E)
+
+**Try the MVP live:** [https://capstone-round1-aoyypzoc6dz94aqvtvk5bu.streamlit.app](https://capstone-round1-aoyypzoc6dz94aqvtvk5bu.streamlit.app) (synthetic data; decisions reset when the app restarts)
 **Short on time? Read in this order (Round 2):** this README → `presentation.pdf` → `use_case_definition.md` → `mvp/mvp_documentation.md` → `poc/poc_documentation.md` → `roi_risk_assessment.md` → `compliance/` → `strategic_plan.md`
 
 ## The pitch in one paragraph
@@ -89,7 +91,7 @@ n8n (Round 2 POC): create a Data table from `poc/veldhaven_alert_queue_v4.csv`, 
 |---|---|
 | Use case definition | Done: `use_case_definition.md` |
 | POC (export, documentation, demo) | Done: `poc/`; n8n run of 10 alerts scored with all 8 checks |
-| MVP + documentation + demo | Done: LangGraph workflow `mvp/graph.py` + Streamlit `mvp/app.py`, `mvp/mvp_documentation.md`, [demo video](https://youtu.be/uSnB4lCt83E) |
+| MVP + documentation + demo | Done: LangGraph workflow `mvp/graph.py` + Streamlit `mvp/app.py`, `mvp/mvp_documentation.md`, [demo video](https://youtu.be/uSnB4lCt83E), [live app](https://capstone-round1-aoyypzoc6dz94aqvtvk5bu.streamlit.app) |
 | ROI & risk assessment | Done: `roi_risk_assessment.md` |
 | EU AI Act compliance | Done: `compliance/eu_ai_act_compliance.md` (not high-risk; self-assessment confirmed with instructor) |
 | GDPR documentation | Done: `compliance/gdpr_documentation.md` |
