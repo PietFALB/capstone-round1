@@ -1,0 +1,19 @@
+chart,category,series,value,label,sort,note
+Check pass rate,No invented transactions,Pass rate,1.0,100%,1,10 of 10 drafts passed (check: citations_valid)
+Check pass rate,No verdict or recommendation,Pass rate,1.0,100%,2,10 of 10 drafts passed (check: no_verdict)
+Check pass rate,Complete structure + decision line,Pass rate,1.0,100%,3,10 of 10 drafts passed (check: structure_complete)
+Check pass rate,Payment formats match the facts,Pass rate,1.0,100%,4,10 of 10 drafts passed (check: format_consistent)
+Check pass rate,KYC status matches the facts,Pass rate,1.0,100%,5,10 of 10 drafts passed (check: kyc_consistent)
+Check pass rate,Currencies match the facts,Pass rate,0.9,90%,6,9 of 10 drafts passed (check: currency_consistent)
+Check pass rate,All evidence listed (no 'etc.'),Pass rate,0.9,90%,7,9 of 10 drafts passed (check: no_etc)
+Check pass rate,Counterparty to clarify is named,Pass rate,0.6,60%,8,6 of 10 drafts passed (check: counterparty_named)
+Red flags per alert,A0093021,False positive,5.0,5,2,5 of 9 red-flag indicators marked Yes
+Red flags per alert,A0363608,Real laundering,4.0,4,1,4 of 9 red-flag indicators marked Yes
+Red flags per alert,A0003901,False positive,2.0,2,2,2 of 9 red-flag indicators marked Yes
+Red flags per alert,A0224020,False positive,6.0,6,2,6 of 9 red-flag indicators marked Yes
+Red flags per alert,A0152680,False positive,4.0,4,2,4 of 9 red-flag indicators marked Yes
+Red flags per alert,A0321502,Real laundering,5.0,5,1,5 of 9 red-flag indicators marked Yes
+Red flags per alert,A0220414,Real laundering,2.0,2,1,2 of 9 red-flag indicators marked Yes
+Red flags per alert,A0072180,False positive,3.0,3,2,3 of 9 red-flag indicators marked Yes
+Red flags per alert,A0228755,False positive,6.0,6,2,6 of 9 red-flag indicators marked Yes
+Red flags per alert,A0255868,False positive,5.0,5,2,5 of 9 red-flag indicators marked Yes

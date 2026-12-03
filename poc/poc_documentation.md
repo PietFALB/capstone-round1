@@ -13,6 +13,8 @@
 | Files | `poc/poc_workflow.json` (import into n8n), `poc/build_poc_files.py` (builds both POC files from the repo) |
 | Demo | `poc/demo/` (screenshots and the 2-minute recording) |
 
+**From POC to MVP:** the POC proves the flow (facts → AI draft → checks → status) in n8n; the MVP (`mvp/`) moves the same flow into LangGraph with a Streamlit front end, adding the step the POC lacks: the workflow pauses until the analyst makes and signs a valid decision, which is then logged.
+
 ## 1. Workflow
 
 ```mermaid

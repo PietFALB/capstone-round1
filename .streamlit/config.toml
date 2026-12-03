@@ -1,0 +1,11 @@
+# Streamlit theme for the MVP (same palette as the presentation)
+[theme]
+base = "light"
+primaryColor = "#D9822B"
+backgroundColor = "#F7F5F2"
+secondaryBackgroundColor = "#ECE7E1"
+textColor = "#1B2430"
+font = "sans serif"
+
+[browser]
+gatherUsageStats = false

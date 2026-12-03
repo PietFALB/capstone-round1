@@ -47,11 +47,33 @@ Hits are grouped into **one alert per account per day** (363,685 alerts). An ale
 |---|---|---|---|
 | 1 | **KPIs** | False positives 99.4% · Laundering caught 59.8% · Alerts analysed 363,685 · Analyst hours/month on false alarms 932 · FTE on false alarms 6.7 · Cost/month of false alarms €41,941 | The problem in time and money, for *this* bank. Hours/FTE/cost = 1,500 alerts × 37.5 min × €45/h × measured false-positive rate (*estimates*, see tooltips) |
 | 2 | **Per rule** | Real laundering per 1,000 alerts, per rule: R1 4.7 · R2 0.4 · R3 6.6 · **R4 66.4**. Calculated field `(1 − false-positive rate) × 1,000` | Fan-in (R4) finds 10× more laundering per alert than any other rule; cash/crypto (R2) finds almost none. Shown per 1,000 alerts instead of as a false-positive rate (93–99.96%), because near-identical bars hid the difference |
-| 3 | **Per day** | Alerts per day, 1–10 Sept 2022, false (grey) vs true (orange) positives | The workload is daily and the real cases are a thin sliver. Low bars on 3, 4 and 10 Sept are weekends: workload follows transaction volume |
+| 3 | **Per day** | Alerts per day, 1–10 Sept 2022 (axis shows the day number), false (grey) vs true (orange) positives | The workload is daily and the real cases are a thin sliver. Low bars on 3, 4 and 10 Sept are weekends: workload follows transaction volume |
 | 4 | **Rules combined** | Share of alerts that are real laundering by number of rules fired: 1 rule 0.8%, 2 rules 0.1%, 3 rules 1.0%, **4 rules 55%** (33 of 60) | Prioritisation idea: alerts where several rules fire deserve attention first. A cheap win alongside the AI assistant |
-| 5 | **Tuning** | Laundering caught, baseline vs higher thresholds: 59.8% → 38.0% | Why "just raise the thresholds" is not the answer |
+| 5 | **Tuning** | Laundering caught, baseline (grey) vs higher thresholds (orange), horizontal bars: 59.8% → 38.0% | Why "just raise the thresholds" is not the answer |
 
 Daily view is limited to 1–10 Sept: after 10 Sept the IBM simulation contains almost only laundering transactions, which would suggest a drop in alerts that isn't real.
+
+
+## Changes after Round 1 feedback (2 Dec 2026)
+
+| Feedback | Change |
+|---|---|
+| Leftover "Category" headers | Field labels hidden on all chart sheets |
+| Cut-off date labels | Calculated field `Day` = day number (1–10), month named in the title |
+| Squashed threshold chart | Horizontal bars, one-line title, labels allowed to overlap so both values show |
+| Link reported as TODO | Link added at the top of this file and in the README |
+| Suggestion: show the red-flag result | **Second dashboard added** (see below), built on `tableau_ai_results.csv` (check pass rates + red flags per alert from the n8n run, made by `data_prep/build_tableau_ai_file.py`) |
+
+## Dashboard 2: What the AI draft can and cannot do (added 3 Dec 2026)
+
+Second tab in the same Tableau Public workbook (same link). Data: `dashboard/tableau_ai_results.csv`, from the n8n POC run of 10 synthetic alerts (prompt v4, gpt-4o-mini), scored with the 8 deterministic checks of `langsmith/run_eval.py`.
+
+| Sheet | What it shows | Why Chleo cares |
+|---|---|---|
+| **AI Checks** | Share of drafts passing each check: no invented transactions, no verdict, complete structure, formats and KYC consistent 100%; currencies and all evidence listed 90%; counterparty named **60%**. Grey = 100%, orange = below 100% (calculated field `Result`) | The AI is reliable at drafting from the facts; the one weak spot is known and flagged to the analyst |
+| **Red Flags** | Average number of red-flag indicators the AI marked Yes: **4.4** on false positives vs **3.7** on real laundering | The AI's own judgement cannot rank or close alerts. The human decision is not a formality but necessary |
+
+Small sample (10 alerts): an indication, not proof. Stated on the dashboard.
 
 ## How to navigate
 

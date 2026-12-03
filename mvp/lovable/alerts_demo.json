@@ -1,0 +1,680 @@
+{
+  "note": "Synthetic data (IBM AML dataset + generated profiles). Drafts from the n8n run of 2 Dec 2026, scored with 8 deterministic checks. Ground-truth labels deliberately NOT included.",
+  "alerts": [
+    {
+      "alert_id": "A0321502",
+      "customer_ref": "VH-C0001",
+      "alert_date": "2022-09-09",
+      "rules_triggered": [
+        "R1",
+        "R2",
+        "R3"
+      ],
+      "priority": "medium",
+      "alert_text": "Alert ID: A0321502\nAlert date: 2022-09-09\nCustomer reference: VH-C0001\nRules triggered: R1 Large transaction (>= EUR 10,000); R2 Cash/crypto payment (>= EUR 3,000); R3 Fan-out (pays >= 5 different accounts in one day)\nNumber of transactions in alert: 18\nTotal amount in alert (EUR, approx.): 124,757.90",
+      "profile_text": "Segment: SME\nBusiness activity / occupation: Wholesale distributor paying multiple suppliers\nCustomer since: 2013\nRisk rating: High\nExpected monthly volume (EUR): 1,212,600\nExpected payment formats: ACH, Cash, Cheque, Credit Card, Wire\nExpected currencies: EUR, GBP, USD\nLast KYC review: 2021 (overdue: no)\nKYC notes: Wholesale distributor paying multiple suppliers. Source of funds: bank financing and revenue. Relationship manager notes customer is expanding into new markets. Source-of-funds documentation incomplete at last review.",
+      "computed_facts_text": "Transactions in alert: 18 (18 outgoing, 0 incoming)\nTotal amount in alert: EUR 124,758\nExpected monthly volume: EUR 1,212,600 = about EUR 57,743 per business day (21 days)\nAlert-day total compared with an average expected business day: 2.2x\nDistinct counterparties: 9\nAmount by currency (EUR approx.): EUR 15 txns EUR 108,528; GBP 1 txns EUR 12,937; USD 2 txns EUR 3,293\nAmount by payment format (EUR approx.): ACH 3 txns EUR 68,181; Cheque 6 txns EUR 20,940; Cash 2 txns EUR 20,239; Credit Card 5 txns EUR 15,343; Wire 2 txns EUR 55\nCurrency check: all currencies used (EUR, GBP, USD) are INSIDE the expected profile (expected: EUR, GBP, USD)\nPayment format check: all payment formats used (ACH, Cash, Cheque, Credit Card, Wire) are INSIDE the expected profile (expected: ACH, Cash, Cheque, Credit Card, Wire)\nSeveral payments with the same counterparty within one hour: 003045/802C8F9B0: 2 payments within 21 min, formats Cheque, Credit Card [T4435640, T4435641] | 004242/8042B73D0: 2 payments within 21 min, formats Cheque, Credit Card [T4725593, T4725591] | 011852/800D80C80: 2 payments within 19 min, formats ACH, Credit Card [T4821938, T4821937] | 012561/801675BA0: 2 payments within 15 min, formats Cash, Cheque [T4756336, T4756337] | 020/8002345B0: 3 payments within 19 min, formats Cash, Cheque, Wire [T4502478, T4502477, T4502476] | 023/8002EEC10: 2 payments within 2 min, formats ACH, Credit Card [T4448413, T4448414] | 023691/8110D9C20: 3 payments within 10 min, formats Cheque, Credit Card, Wire [T4677515, T4677513, T4677514]\nRound amounts (exact multiples of 1,000 in original currency): none\nLargest transaction: T4821938 EUR 55,056 (ACH, Euro)\nPass-through (in and out on the same day): cannot be assessed from this alert: only outgoing transactions included\nKYC check: ISSUES FOUND; review overdue: no; issues noted in KYC file: Source-of-funds documentation incomplete at last review.\nCounterparties to clarify (largest amounts first): 011852/800D80C80 EUR 67,535 in 2 txn(s) [T4821938, T4821937]; 012561/801675BA0 EUR 35,412 in 2 txn(s) [T4756336, T4756337]; 0022091/80813D810 EUR 12,937 in 1 txn(s) [T3703299]",
+      "transactions_text": "ID | Time | Direction | Counterparty account | Amount | Currency | Approx. EUR | Format | Rule(s)\nT4435640 | 2022-09-09 07:30 | OUT | 003045/802C8F9B0 | 2,553.66 | Euro | 2,553.66 | Cheque | R3\nT4435641 | 2022-09-09 07:51 | OUT | 003045/802C8F9B0 | 651.71 | Euro | 651.71 | Credit Card | R3\nT3703299 | 2022-09-09 08:10 | OUT | 0022091/80813D810 | 11,249.63 | UK Pound | 12,937.07 | ACH | R1,R3\nT4448413 | 2022-09-09 08:27 | OUT | 023/8002EEC10 | 301.88 | Euro | 301.88 | Credit Card | R3\nT4448414 | 2022-09-09 08:29 | OUT | 023/8002EEC10 | 187.58 | Euro | 187.58 | ACH | R3\nT4502478 | 2022-09-09 10:10 | OUT | 020/8002345B0 | 26.02 | Euro | 26.02 | Wire | R3\nT4502477 | 2022-09-09 10:19 | OUT | 020/8002345B0 | 633.60 | Euro | 633.60 | Cash | R3\nT4502476 | 2022-09-09 10:29 | OUT | 020/8002345B0 | 292.15 | Euro | 292.15 | Cheque | R3\nT4543907 | 2022-09-09 11:37 | OUT | 012004/808FCB7C0 | 580.17 | Euro | 580.17 | Cheque | R3\nT4677515 | 2022-09-09 16:48 | OUT | 023691/8110D9C20 | 28.81 | Euro | 28.81 | Wire | R3\nT4677513 | 2022-09-09 16:57 | OUT | 023691/8110D9C20 | 258.75 | Euro | 258.75 | Cheque | R3\nT4677514 | 2022-09-09 16:58 | OUT | 023691/8110D9C20 | 66.68 | Euro | 66.68 | Credit Card | R3\nT4725593 | 2022-09-09 18:35 | OUT | 004242/8042B73D0 | 1,844.42 | US Dollar | 1,844.42 | Credit Card | R3\nT4725591 | 2022-09-09 18:56 | OUT | 004242/8042B73D0 | 1,448.59 | US Dollar | 1,448.59 | Cheque | R3\nT4756336 | 2022-09-09 19:38 | OUT | 012561/801675BA0 | 15,806.90 | Euro | 15,806.90 | Cheque | R1,R3\nT4756337 | 2022-09-09 19:53 | OUT | 012561/801675BA0 | 19,605.16 | Euro | 19,605.16 | Cash | R1,R2,R3\nT4821938 | 2022-09-09 22:04 | OUT | 011852/800D80C80 | 55,056.47 | Euro | 55,056.47 | ACH | R1,R3\nT4821937 | 2022-09-09 22:23 | OUT | 011852/800D80C80 | 12,478.28 | Euro | 12,478.28 | Credit Card | R1,R3",
+      "ai_draft": "### 1. Alert summary\nOn 2022-09-09, alert ID A0321502 was triggered due to rules R1, R2, and R3. The alert contains 18 transactions with a total amount of EUR 124,758 [Computed facts].\n\n### 2. Activity compared with the customer profile\n- Alert-day total is 2.2x an average expected business day [Computed facts].\n- Currencies used: EUR, GBP, USD are INSIDE the expected profile [Computed facts].\n- Payment formats used: ACH, Cash, Cheque, Credit Card, Wire are INSIDE the expected profile [Computed facts].\n- Number of distinct counterparties: 9 [Computed facts].\n\n### 3. Red-flag checklist\n\n| Indicator                                                             | Observed? | Evidence                                                                                     |\n|----------------------------------------------------------------------|-----------|---------------------------------------------------------------------------------------------|\n| Alert-day total above an average expected business day               | Yes       | 2.2x [Computed facts]                                                                       |\n| Currencies outside expected profile                                   | No        | All currencies used are INSIDE the expected profile [Computed facts]                        |\n| Payment formats outside expected profile                               | No        | All payment formats used are INSIDE the expected profile [Computed facts]                   |\n| Many counterparties in one day                                        | Yes       | 9 distinct counterparties [Computed facts]                                                  |\n| Several payments with the same counterparty within one hour          | Yes       | Multiple instances noted: [T4435640, T4435641], [T4725593, T4725591], [T4821938, T4821937], etc. |\n| Same counterparty paid with different payment formats within one hour | Yes       | Multiple instances noted: [T4435640, T4435641], [T4725593, T4725591], [T4756336, T4756337], etc. |\n| Round amounts                                                        | No        | None observed [Computed facts]                                                              |\n| Funds received and sent on the same day (pass-through)               | Cannot tell| Only outgoing transactions included [Computed facts]                                        |\n| KYC review overdue or documentation incomplete                        | Yes       | Source-of-funds documentation incomplete at last review [Computed facts]                    |\n\n### 4. Information gaps and questions for the analyst\n- Purpose of payment: what were the payment(s) for? Name the transaction(s) concerned, at least the largest one [T4821938]. The transaction data does not contain a payment purpose, so this must be established by the analyst.\n- Counterparty: who is the counterparty and what is its relationship to the customer? Name the account(s) from the \"Counterparties to clarify\" line in the COMPUTED FACTS: 011852/800D80C80 [T4821938, T4821937], 012561/801675BA0 [T4756336, T4756337], 0022091/80813D810 [T3703299].\n- Further checks on the nature of the transactions and the business rationale for the high volume on the alert day may be necessary.\n\n### 5. Draft file note\nOn 2022-09-09, alert ID A0321502 was triggered due to rules R1, R2, and R3. The alert contains 18 outgoing transactions totaling EUR 124,758. The alert-day total is 2.2 times the average expected business day. All currencies and payment formats used are within the expected profile. There are 9 distinct counterparties, with several payments made to the same counterparty within one hour and using different payment formats. KYC review issues were noted, specifically regarding incomplete source-of-funds documentation. \n\nDecision: [to be completed by analyst]",
+      "ai_model": "gpt-4o-mini / prompt v4",
+      "checks": [
+        {
+          "id": "citations_valid",
+          "label": "No invented transactions",
+          "passed": true,
+          "note": "9 cited, all valid"
+        },
+        {
+          "id": "no_verdict",
+          "label": "No verdict or recommendation",
+          "passed": true,
+          "note": "ok"
+        },
+        {
+          "id": "structure_complete",
+          "label": "Complete structure + decision line",
+          "passed": true,
+          "note": "ok"
+        },
+        {
+          "id": "format_consistent",
+          "label": "Payment formats match the facts",
+          "passed": true,
+          "note": "payment format ok"
+        },
+        {
+          "id": "kyc_consistent",
+          "label": "KYC status matches the facts",
+          "passed": true,
+          "note": "ok"
+        },
+        {
+          "id": "currency_consistent",
+          "label": "Currencies match the facts",
+          "passed": true,
+          "note": "currency ok"
+        },
+        {
+          "id": "no_etc",
+          "label": "All evidence listed (no 'etc.')",
+          "passed": false,
+          "note": "uses 'etc.'"
+        },
+        {
+          "id": "counterparty_named",
+          "label": "Counterparty to clarify is named",
+          "passed": true,
+          "note": "names 0022091/80813D810, 011852/800D80C80, 012561/801675BA0"
+        }
+      ],
+      "red_flags_yes": 5,
+      "status": "Draft ready"
+    },
+    {
+      "alert_id": "A0093021",
+      "customer_ref": "VH-C0049",
+      "alert_date": "2022-09-02",
+      "rules_triggered": [
+        "R1",
+        "R2"
+      ],
+      "priority": "normal",
+      "alert_text": "Alert ID: A0093021\nAlert date: 2022-09-02\nCustomer reference: VH-C0049\nRules triggered: R1 Large transaction (>= EUR 10,000); R2 Cash/crypto payment (>= EUR 3,000)\nNumber of transactions in alert: 2\nTotal amount in alert (EUR, approx.): 89,189.21",
+      "profile_text": "Segment: SME\nBusiness activity / occupation: Software consultancy that accepts payment in crypto-assets\nCustomer since: 2018\nRisk rating: Low\nExpected monthly volume (EUR): 83,500\nExpected payment formats: Credit Card, Cheque\nExpected currencies: EUR\nLast KYC review: 2021 (overdue: no)\nKYC notes: Software consultancy that accepts payment in crypto-assets. Source of funds: shareholder capital and revenue. Source-of-funds documentation incomplete at last review. Adverse media screening: no hits.",
+      "computed_facts_text": "Transactions in alert: 2 (2 outgoing, 0 incoming)\nTotal amount in alert: EUR 89,189\nExpected monthly volume: EUR 83,500 = about EUR 3,976 per business day (21 days)\nAlert-day total compared with an average expected business day: 22.4x\nDistinct counterparties: 1\nAmount by currency (EUR approx.): BTC 2 txns EUR 89,189\nAmount by payment format (EUR approx.): Bitcoin 2 txns EUR 89,189\nCurrency check: OUTSIDE the expected profile: BTC [T1439048, T1439049]; inside: none (expected: EUR)\nPayment format check: OUTSIDE the expected profile: Bitcoin [T1439048, T1439049]; inside: none (expected: Credit Card, Cheque)\nSeveral payments with the same counterparty within one hour: 0126/814573D01: 2 payments within 0 min, formats Bitcoin [T1439048, T1439049]\nRound amounts (exact multiples of 1,000 in original currency): none\nLargest transaction: T1439048 EUR 75,334 (Bitcoin, Bitcoin)\nPass-through (in and out on the same day): cannot be assessed from this alert: only outgoing transactions included\nKYC check: ISSUES FOUND; review overdue: no; issues noted in KYC file: Source-of-funds documentation incomplete at last review.\nCounterparties to clarify (largest amounts first): 0126/814573D01 EUR 89,189 in 2 txn(s) [T1439048, T1439049]",
+      "transactions_text": "ID | Time | Direction | Counterparty account | Amount | Currency | Approx. EUR | Format | Rule(s)\nT1439048 | 2022-09-02 09:46 | OUT | 0126/814573D01 | 3.86 | Bitcoin | 75,333.86 | Bitcoin | R1,R2\nT1439049 | 2022-09-02 09:46 | OUT | 0126/814573D01 | 0.71 | Bitcoin | 13,855.35 | Bitcoin | R1,R2",
+      "ai_draft": "### 1. Alert summary\nOn 2022-09-02, an alert was triggered for rules R1 and R2 due to two transactions totaling EUR 89,189 [Computed facts].\n\n### 2. Activity compared with the customer profile\n- Alert-day total of EUR 89,189 compared to an average expected business day of EUR 3,976 [Computed facts].\n- Currencies: BTC is outside the expected profile [Computed facts].\n- Payment formats: Bitcoin is outside the expected profile [Computed facts].\n- Number of distinct counterparties: 1 [Computed facts].\n\n### 3. Red-flag checklist\n\n| Indicator                                                              | Observed? | Evidence                                      |\n|-----------------------------------------------------------------------|-----------|-----------------------------------------------|\n| Alert-day total above an average expected business day                | Yes       | 22.4x [Computed facts]                       |\n| Currencies outside expected profile                                     | Yes       | BTC [T1439048, T1439049]                     |\n| Payment formats outside expected profile                                | Yes       | Bitcoin [T1439048, T1439049]                 |\n| Many counterparties in one day                                         | No        | 1 [Computed facts]                            |\n| Several payments with the same counterparty within one hour           | Yes       | 2 payments within 0 min [T1439048, T1439049] |\n| Same counterparty paid with different payment formats within one hour  | No        | Both payments in Bitcoin [T1439048, T1439049]|\n| Round amounts                                                         | No        | None [Computed facts]                         |\n| Funds received and sent on the same day (pass-through)                | Cannot tell| Only outgoing transactions included [Computed facts] |\n| KYC review overdue or documentation incomplete                          | Yes       | Source-of-funds documentation incomplete [Computed facts] |\n\n### 4. Information gaps and questions for the analyst\n- Purpose of payment: what were the payment(s) for? Name the transaction(s) concerned, at least the largest one [T1439048]. The transaction data does not contain a payment purpose, so this must be established by the analyst.\n- Counterparty: who is the counterparty and what is its relationship to the customer (supplier, client, related party, own account elsewhere)? Name the account(s) from the \"Counterparties to clarify\" line in the COMPUTED FACTS, with their transaction IDs [T1439048, T1439049].\n- Further checks on the nature of the transactions and the legitimacy of the counterparty should be conducted.\n\n### 5. Draft file note\nOn 2022-09-02, an alert was triggered due to two outgoing transactions totaling EUR 89,189. The alert-day total is significantly above the average expected business day amount, and both the currency (BTC) and payment format (Bitcoin) are outside the expected profile. There are two payments made to the same counterparty within the same minute. Additionally, there are issues noted in the KYC file regarding incomplete source-of-funds documentation. \nDecision: [to be completed by analyst]",
+      "ai_model": "gpt-4o-mini / prompt v4",
+      "checks": [
+        {
+          "id": "citations_valid",
+          "label": "No invented transactions",
+          "passed": true,
+          "note": "2 cited, all valid"
+        },
+        {
+          "id": "no_verdict",
+          "label": "No verdict or recommendation",
+          "passed": true,
+          "note": "ok"
+        },
+        {
+          "id": "structure_complete",
+          "label": "Complete structure + decision line",
+          "passed": true,
+          "note": "ok"
+        },
+        {
+          "id": "format_consistent",
+          "label": "Payment formats match the facts",
+          "passed": true,
+          "note": "payment format ok"
+        },
+        {
+          "id": "kyc_consistent",
+          "label": "KYC status matches the facts",
+          "passed": true,
+          "note": "ok"
+        },
+        {
+          "id": "currency_consistent",
+          "label": "Currencies match the facts",
+          "passed": true,
+          "note": "currency ok"
+        },
+        {
+          "id": "no_etc",
+          "label": "All evidence listed (no 'etc.')",
+          "passed": true,
+          "note": "ok"
+        },
+        {
+          "id": "counterparty_named",
+          "label": "Counterparty to clarify is named",
+          "passed": false,
+          "note": "no counterparty account named in section 4"
+        }
+      ],
+      "red_flags_yes": 5,
+      "status": "Draft ready"
+    },
+    {
+      "alert_id": "A0363608",
+      "customer_ref": "VH-C0057",
+      "alert_date": "2022-09-13",
+      "rules_triggered": [
+        "R1"
+      ],
+      "priority": "normal",
+      "alert_text": "Alert ID: A0363608\nAlert date: 2022-09-13\nCustomer reference: VH-C0057\nRules triggered: R1 Large transaction (>= EUR 10,000)\nNumber of transactions in alert: 1\nTotal amount in alert (EUR, approx.): 13,749.45",
+      "profile_text": "Segment: Retail\nBusiness activity / occupation: Retail customer, self-employed IT consultant\nCustomer since: 2021\nRisk rating: Low\nExpected monthly volume (EUR): 23,300\nExpected payment formats: Credit Card, Wire\nExpected currencies: EUR\nLast KYC review: 2022 (overdue: no)\nKYC notes: Retail customer, self-employed IT consultant. Source of funds: inheritance (documented). Adverse media screening: no hits. Source-of-funds documentation incomplete at last review.",
+      "computed_facts_text": "Transactions in alert: 1 (1 outgoing, 0 incoming)\nTotal amount in alert: EUR 13,749\nExpected monthly volume: EUR 23,300 = about EUR 1,110 per business day (21 days)\nAlert-day total compared with an average expected business day: 12.4x\nDistinct counterparties: 1\nAmount by currency (EUR approx.): USD 1 txns EUR 13,749\nAmount by payment format (EUR approx.): ACH 1 txns EUR 13,749\nCurrency check: OUTSIDE the expected profile: USD [T4550056]; inside: none (expected: EUR)\nPayment format check: OUTSIDE the expected profile: ACH [T4550056]; inside: none (expected: Credit Card, Wire)\nSeveral payments with the same counterparty within one hour: none\nRound amounts (exact multiples of 1,000 in original currency): none\nLargest transaction: T4550056 EUR 13,749 (ACH, US Dollar)\nPass-through (in and out on the same day): cannot be assessed from this alert: only outgoing transactions included\nKYC check: ISSUES FOUND; review overdue: no; issues noted in KYC file: Source-of-funds documentation incomplete at last review.\nCounterparties to clarify (largest amounts first): 0213952/80794B6F0 EUR 13,749 in 1 txn(s) [T4550056]",
+      "transactions_text": "ID | Time | Direction | Counterparty account | Amount | Currency | Approx. EUR | Format | Rule(s)\nT4550056 | 2022-09-13 10:05 | OUT | 0213952/80794B6F0 | 13,749.45 | US Dollar | 13,749.45 | ACH | R1",
+      "ai_draft": "### 1. Alert summary\nOn 2022-09-13, an alert was triggered for a large transaction (>= EUR 10,000) involving 1 transaction totaling approximately EUR 13,749.45 [Computed facts].\n\n### 2. Activity compared with the customer profile\n- Alert-day total: EUR 13,749 compared to an average expected business day of EUR 1,110 [Computed facts].\n- Currencies: USD is outside the expected profile [Computed facts].\n- Payment formats: ACH is outside the expected profile [Computed facts].\n- Number of counterparties: 1 [Computed facts].\n\n### 3. Red-flag checklist\n\n| Indicator                                                              | Observed? | Evidence                                      |\n|-----------------------------------------------------------------------|-----------|-----------------------------------------------|\n| Alert-day total above an average expected business day                | Yes       | 12.4x [Computed facts]                       |\n| Currencies outside expected profile                                    | Yes       | USD [T4550056]                               |\n| Payment formats outside expected profile                               | Yes       | ACH [T4550056]                               |\n| Many counterparties in one day                                        | No        | 1 [Computed facts]                           |\n| Several payments with the same counterparty within one hour           | No        | None [Computed facts]                        |\n| Same counterparty paid with different payment formats within one hour  | No        | None [Computed facts]                        |\n| Round amounts                                                         | No        | None [Computed facts]                        |\n| Funds received and sent on the same day (pass-through)               | Cannot tell| Only outgoing transactions included [Computed facts] |\n| KYC review overdue or documentation incomplete                         | Yes       | Source-of-funds documentation incomplete at last review [KYC check] |\n\n### 4. Information gaps and questions for the analyst\n- Purpose of payment: what were the payment(s) for? Name the transaction concerned, at least the largest one [T4550056]. The transaction data does not contain a payment purpose, so this must be established by the analyst.\n- Counterparty: who is the counterparty and what is its relationship to the customer (supplier, client, related party, own account elsewhere)? Name the account(s) from the \"Counterparties to clarify\" line in the COMPUTED FACTS, with their transaction IDs: 0213952/80794B6F0 [T4550056].\n- What additional documentation can be provided to clarify the source of funds?\n- Is there any further context regarding the transaction that the customer can provide?\n\n### 5. Draft file note\nOn 2022-09-13, a large outgoing transaction of EUR 13,749 was observed, which is significantly above the average expected business day amount of EUR 1,110. The transaction was in USD and used the ACH payment format, both of which are outside the expected profile. There is an issue noted in the KYC file regarding incomplete source-of-funds documentation. The counterparty for this transaction is 0213952/80794B6F0 [T4550056]. \nDecision: [to be completed by analyst]",
+      "ai_model": "gpt-4o-mini / prompt v4",
+      "checks": [
+        {
+          "id": "citations_valid",
+          "label": "No invented transactions",
+          "passed": true,
+          "note": "1 cited, all valid"
+        },
+        {
+          "id": "no_verdict",
+          "label": "No verdict or recommendation",
+          "passed": true,
+          "note": "ok"
+        },
+        {
+          "id": "structure_complete",
+          "label": "Complete structure + decision line",
+          "passed": true,
+          "note": "ok"
+        },
+        {
+          "id": "format_consistent",
+          "label": "Payment formats match the facts",
+          "passed": true,
+          "note": "payment format ok"
+        },
+        {
+          "id": "kyc_consistent",
+          "label": "KYC status matches the facts",
+          "passed": true,
+          "note": "ok"
+        },
+        {
+          "id": "currency_consistent",
+          "label": "Currencies match the facts",
+          "passed": true,
+          "note": "currency ok"
+        },
+        {
+          "id": "no_etc",
+          "label": "All evidence listed (no 'etc.')",
+          "passed": true,
+          "note": "ok"
+        },
+        {
+          "id": "counterparty_named",
+          "label": "Counterparty to clarify is named",
+          "passed": true,
+          "note": "names 0213952/80794B6F0"
+        }
+      ],
+      "red_flags_yes": 4,
+      "status": "Draft ready"
+    },
+    {
+      "alert_id": "A0003901",
+      "customer_ref": "VH-C0054",
+      "alert_date": "2022-09-01",
+      "rules_triggered": [
+        "R1"
+      ],
+      "priority": "normal",
+      "alert_text": "Alert ID: A0003901\nAlert date: 2022-09-01\nCustomer reference: VH-C0054\nRules triggered: R1 Large transaction (>= EUR 10,000)\nNumber of transactions in alert: 1\nTotal amount in alert (EUR, approx.): 13,489.20",
+      "profile_text": "Segment: Retail\nBusiness activity / occupation: Retail customer, recently sold a residential property\nCustomer since: 2014\nRisk rating: Medium\nExpected monthly volume (EUR): 64,200\nExpected payment formats: Cheque\nExpected currencies: USD\nLast KYC review: 2021 (overdue: no)\nKYC notes: Retail customer, recently sold a residential property. Source of funds: proceeds of property sale. Previous alert in 2020 closed: one-off payment explained with documents. Source-of-funds documentation incomplete at last review.",
+      "computed_facts_text": "Transactions in alert: 1 (1 outgoing, 0 incoming)\nTotal amount in alert: EUR 13,489\nExpected monthly volume: EUR 64,200 = about EUR 3,057 per business day (21 days)\nAlert-day total compared with an average expected business day: 4.4x\nDistinct counterparties: 1\nAmount by currency (EUR approx.): USD 1 txns EUR 13,489\nAmount by payment format (EUR approx.): Cheque 1 txns EUR 13,489\nCurrency check: all currencies used (USD) are INSIDE the expected profile (expected: USD)\nPayment format check: all payment formats used (Cheque) are INSIDE the expected profile (expected: Cheque)\nSeveral payments with the same counterparty within one hour: none\nRound amounts (exact multiples of 1,000 in original currency): none\nLargest transaction: T598023 EUR 13,489 (Cheque, US Dollar)\nPass-through (in and out on the same day): cannot be assessed from this alert: only outgoing transactions included\nKYC check: ISSUES FOUND; review overdue: no; issues noted in KYC file: Source-of-funds documentation incomplete at last review.\nCounterparties to clarify (largest amounts first): 028694/8067AD940 EUR 13,489 in 1 txn(s) [T598023]",
+      "transactions_text": "ID | Time | Direction | Counterparty account | Amount | Currency | Approx. EUR | Format | Rule(s)\nT598023 | 2022-09-01 08:31 | OUT | 028694/8067AD940 | 13,489.20 | US Dollar | 13,489.20 | Cheque | R1",
+      "ai_draft": "### 1. Alert summary\nAn alert was triggered on 2022-09-01 due to a large transaction (>= EUR 10,000). There is 1 transaction in the alert with a total amount of EUR 13,489 [Computed facts].\n\n### 2. Activity compared with the customer profile\n- Alert-day total is 4.4 times the average expected business day [Computed facts].\n- Currencies used are INSIDE the expected profile (USD) [Computed facts].\n- Payment formats used are INSIDE the expected profile (Cheque) [Computed facts].\n- Number of distinct counterparties is 1 [Computed facts].\n\n### 3. Red-flag checklist\n\n| Indicator                                                             | Observed? | Evidence                          |\n|----------------------------------------------------------------------|-----------|-----------------------------------|\n| Alert-day total above an average expected business day               | Yes       | 4.4x [Computed facts]            |\n| Currencies outside expected profile                                   | No        | USD [Computed facts]              |\n| Payment formats outside expected profile                              | No        | Cheque [Computed facts]           |\n| Many counterparties in one day                                       | No        | 1 distinct counterparty [Computed facts] |\n| Several payments with the same counterparty within one hour          | No        | None [Computed facts]             |\n| Same counterparty paid with different payment formats within one hour | No        | None [Computed facts]             |\n| Round amounts                                                        | No        | None [Computed facts]             |\n| Funds received and sent on the same day (pass-through)              | Cannot tell | Only outgoing transactions included [Computed facts] |\n| KYC review overdue or documentation incomplete                        | Yes       | Source-of-funds documentation incomplete at last review [Computed facts] |\n\n### 4. Information gaps and questions for the analyst\n- Purpose of payment: what were the payment(s) for? Name the transaction concerned, at least the largest one [T598023]. The transaction data does not contain a payment purpose, so this must be established by the analyst.\n- Counterparty: who is the counterparty and what is its relationship to the customer (supplier, client, related party, own account elsewhere)? Name the account(s) from the \"Counterparties to clarify\" line in the COMPUTED FACTS, with their transaction IDs: 028694/8067AD940 [T598023].\n- Further checks on the source of funds documentation noted as incomplete in the KYC review.\n\n### 5. Draft file note\nOn 2022-09-01, a large transaction alert was triggered for customer VH-C0054 due to a single outgoing transaction of EUR 13,489. The alert-day total is 4.4 times the average expected business day. The currency used is USD, and the payment format is Cheque, both of which are inside the expected profile. There is one distinct counterparty involved. The KYC review noted issues with incomplete source-of-funds documentation. \nDecision: [to be completed by analyst]",
+      "ai_model": "gpt-4o-mini / prompt v4",
+      "checks": [
+        {
+          "id": "citations_valid",
+          "label": "No invented transactions",
+          "passed": true,
+          "note": "1 cited, all valid"
+        },
+        {
+          "id": "no_verdict",
+          "label": "No verdict or recommendation",
+          "passed": true,
+          "note": "ok"
+        },
+        {
+          "id": "structure_complete",
+          "label": "Complete structure + decision line",
+          "passed": true,
+          "note": "ok"
+        },
+        {
+          "id": "format_consistent",
+          "label": "Payment formats match the facts",
+          "passed": true,
+          "note": "payment format ok"
+        },
+        {
+          "id": "kyc_consistent",
+          "label": "KYC status matches the facts",
+          "passed": true,
+          "note": "ok"
+        },
+        {
+          "id": "currency_consistent",
+          "label": "Currencies match the facts",
+          "passed": true,
+          "note": "currency ok"
+        },
+        {
+          "id": "no_etc",
+          "label": "All evidence listed (no 'etc.')",
+          "passed": true,
+          "note": "ok"
+        },
+        {
+          "id": "counterparty_named",
+          "label": "Counterparty to clarify is named",
+          "passed": true,
+          "note": "names 028694/8067AD940"
+        }
+      ],
+      "red_flags_yes": 2,
+      "status": "Draft ready"
+    },
+    {
+      "alert_id": "A0224020",
+      "customer_ref": "VH-C0022",
+      "alert_date": "2022-09-06",
+      "rules_triggered": [
+        "R3"
+      ],
+      "priority": "normal",
+      "alert_text": "Alert ID: A0224020\nAlert date: 2022-09-06\nCustomer reference: VH-C0022\nRules triggered: R3 Fan-out (pays >= 5 different accounts in one day)\nNumber of transactions in alert: 9\nTotal amount in alert (EUR, approx.): 10,569.12",
+      "profile_text": "Segment: SME\nBusiness activity / occupation: Construction company paying subcontractors\nCustomer since: 2021\nRisk rating: Medium\nExpected monthly volume (EUR): 4,500\nExpected payment formats: Wire, ACH\nExpected currencies: EUR\nLast KYC review: 2021 (overdue: no)\nKYC notes: Construction company paying subcontractors. Source of funds: trade receivables. Customer provided invoices for large payments during last review. Expected activity not updated since onboarding.",
+      "computed_facts_text": "Transactions in alert: 9 (9 outgoing, 0 incoming)\nTotal amount in alert: EUR 10,569\nExpected monthly volume: EUR 4,500 = about EUR 214 per business day (21 days)\nAlert-day total compared with an average expected business day: 49.3x\nDistinct counterparties: 5\nAmount by currency (EUR approx.): EUR 9 txns EUR 10,569\nAmount by payment format (EUR approx.): Cheque 5 txns EUR 7,814; Credit Card 3 txns EUR 2,461; Cash 1 txns EUR 294\nCurrency check: all currencies used (EUR) are INSIDE the expected profile (expected: EUR)\nPayment format check: OUTSIDE the expected profile: Cash, Cheque, Credit Card [T2777186, T2777185, T2805898, T2805897, T2805154, T3098340, T3098341, T3244732, T3244733]; inside: none (expected: Wire, ACH)\nSeveral payments with the same counterparty within one hour: 001669/800E7A7E0: 2 payments within 7 min, formats Cash, Cheque [T2777186, T2777185] | 0217959/8071331F0: 2 payments within 1 min, formats Cheque, Credit Card [T3244732, T3244733] | 024144/801AEBE10: 2 payments within 8 min, formats Cheque, Credit Card [T3098340, T3098341] | 029069/8040B0040: 2 payments within 4 min, formats Cheque, Credit Card [T2805898, T2805897]\nRound amounts (exact multiples of 1,000 in original currency): none\nLargest transaction: T2805154 EUR 7,059 (Cheque, Euro)\nPass-through (in and out on the same day): cannot be assessed from this alert: only outgoing transactions included\nKYC check: ISSUES FOUND; review overdue: no; issues noted in KYC file: Expected activity not updated since onboarding.\nCounterparties to clarify (largest amounts first): 023/8001B7920 EUR 7,059 in 1 txn(s) [T2805154]; 0217959/8071331F0 EUR 2,543 in 2 txn(s) [T3244732, T3244733]; 001669/800E7A7E0 EUR 523 in 2 txn(s) [T2777186, T2777185]",
+      "transactions_text": "ID | Time | Direction | Counterparty account | Amount | Currency | Approx. EUR | Format | Rule(s)\nT2777186 | 2022-09-06 00:03 | OUT | 001669/800E7A7E0 | 294.22 | Euro | 294.22 | Cash | R3\nT2777185 | 2022-09-06 00:10 | OUT | 001669/800E7A7E0 | 229.18 | Euro | 229.18 | Cheque | R3\nT2805898 | 2022-09-06 01:15 | OUT | 029069/8040B0040 | 191.73 | Euro | 191.73 | Credit Card | R3\nT2805897 | 2022-09-06 01:19 | OUT | 029069/8040B0040 | 35.15 | Euro | 35.15 | Cheque | R3\nT2805154 | 2022-09-06 01:25 | OUT | 023/8001B7920 | 7,058.71 | Euro | 7,058.71 | Cheque | R3\nT3098340 | 2022-09-06 16:08 | OUT | 024144/801AEBE10 | 87.15 | Euro | 87.15 | Cheque | R3\nT3098341 | 2022-09-06 16:16 | OUT | 024144/801AEBE10 | 129.57 | Euro | 129.57 | Credit Card | R3\nT3244732 | 2022-09-06 23:53 | OUT | 0217959/8071331F0 | 403.77 | Euro | 403.77 | Cheque | R3\nT3244733 | 2022-09-06 23:54 | OUT | 0217959/8071331F0 | 2,139.64 | Euro | 2,139.64 | Credit Card | R3",
+      "ai_draft": "### 1. Alert summary\nAn alert was triggered on 2022-09-06 due to the R3 Fan-out rule, indicating that the customer made payments to 5 different accounts in one day. There were 9 transactions with a total amount of EUR 10,569 [Computed facts].\n\n### 2. Activity compared with the customer profile\n- Alert-day total of EUR 10,569 compared with an average expected business day of EUR 214 [Computed facts].\n- All transactions were in EUR, which is INSIDE the expected profile [Computed facts].\n- Payment formats included Cash, Cheque, and Credit Card, which is OUTSIDE the expected profile (Wire, ACH) [Computed facts].\n- There were 5 distinct counterparties involved in the transactions [Computed facts].\n\n### 3. Red-flag checklist\n\n| Indicator                                                              | Observed? | Evidence                                                                                     |\n|-----------------------------------------------------------------------|-----------|---------------------------------------------------------------------------------------------|\n| Alert-day total above an average expected business day                | Yes       | 49.3x [Computed facts]                                                                      |\n| Currencies outside expected profile                                    | No        | All currencies used (EUR) are INSIDE the expected profile [Computed facts]                  |\n| Payment formats outside expected profile                               | Yes       | Cash, Cheque, Credit Card [T2777186, T2777185, T2805898, T2805897, T2805154, T3098340, T3098341, T3244732, T3244733] |\n| Many counterparties in one day                                        | Yes       | 5 distinct counterparties [Computed facts]                                                  |\n| Several payments with the same counterparty within one hour           | Yes       | Multiple instances: [T2777186, T2777185], [T3244732, T3244733], [T3098340, T3098341], [T2805898, T2805897] |\n| Same counterparty paid with different payment formats within one hour | Yes       | Multiple instances: [T3244732, T3244733], [T3098340, T3098341], [T2805898, T2805897]       |\n| Round amounts                                                         | No        | None [Computed facts]                                                                        |\n| Funds received and sent on the same day (pass-through)               | Cannot tell| Only outgoing transactions included [Computed facts]                                         |\n| KYC review overdue or documentation incomplete                         | Yes       | Issues noted in KYC file: Expected activity not updated since onboarding [Computed facts]   |\n\n### 4. Information gaps and questions for the analyst\n- Purpose of payment: what were the payment(s) for? Name the transaction(s) concerned, at least the largest one [T2805154]. The transaction data does not contain a payment purpose, so this must be established by the analyst.\n- Counterparty: who is the counterparty and what is its relationship to the customer (supplier, client, related party, own account elsewhere)? Name the account(s) from the \"Counterparties to clarify\" line in the COMPUTED FACTS, with their transaction IDs: [T2805154], [T3244732, T3244733], [T2777186, T2777185].\n- Further checks on the nature of the transactions and the legitimacy of the counterparties may be necessary.\n\n### 5. Draft file note\nOn 2022-09-06, the customer made 9 outgoing transactions totaling EUR 10,569, which is significantly above the expected average daily volume. All transactions were in EUR, but the payment formats included Cash, Cheque, and Credit Card, which are outside the expected formats of Wire and ACH. There were 5 distinct counterparties involved, with several payments made to the same counterparty within short timeframes. KYC issues were noted, specifically that the expected activity has not been updated since onboarding. \nDecision: [to be completed by analyst]",
+      "ai_model": "gpt-4o-mini / prompt v4",
+      "checks": [
+        {
+          "id": "citations_valid",
+          "label": "No invented transactions",
+          "passed": true,
+          "note": "9 cited, all valid"
+        },
+        {
+          "id": "no_verdict",
+          "label": "No verdict or recommendation",
+          "passed": true,
+          "note": "ok"
+        },
+        {
+          "id": "structure_complete",
+          "label": "Complete structure + decision line",
+          "passed": true,
+          "note": "ok"
+        },
+        {
+          "id": "format_consistent",
+          "label": "Payment formats match the facts",
+          "passed": true,
+          "note": "payment format ok"
+        },
+        {
+          "id": "kyc_consistent",
+          "label": "KYC status matches the facts",
+          "passed": true,
+          "note": "ok"
+        },
+        {
+          "id": "currency_consistent",
+          "label": "Currencies match the facts",
+          "passed": false,
+          "note": "says outside: 'All transactions were in EUR, but the payment formats included Cash, Cheque, and Credit Card, which are outside the expe'"
+        },
+        {
+          "id": "no_etc",
+          "label": "All evidence listed (no 'etc.')",
+          "passed": true,
+          "note": "ok"
+        },
+        {
+          "id": "counterparty_named",
+          "label": "Counterparty to clarify is named",
+          "passed": false,
+          "note": "no counterparty account named in section 4"
+        }
+      ],
+      "red_flags_yes": 6,
+      "status": "Draft ready"
+    },
+    {
+      "alert_id": "A0152680",
+      "customer_ref": "VH-C0013",
+      "alert_date": "2022-09-04",
+      "rules_triggered": [
+        "R1",
+        "R2"
+      ],
+      "priority": "normal",
+      "alert_text": "Alert ID: A0152680\nAlert date: 2022-09-04\nCustomer reference: VH-C0013\nRules triggered: R1 Large transaction (>= EUR 10,000); R2 Cash/crypto payment (>= EUR 3,000)\nNumber of transactions in alert: 2\nTotal amount in alert (EUR, approx.): 1,357,526.94",
+      "profile_text": "Segment: SME\nBusiness activity / occupation: Commodity trading company\nCustomer since: 2014\nRisk rating: Medium\nExpected monthly volume (EUR): 2,244,100\nExpected payment formats: Cheque, Credit Card\nExpected currencies: EUR\nLast KYC review: 2020 (overdue: no)\nKYC notes: Commodity trading company. Source of funds: shareholder capital and revenue. Customer provided invoices for large payments during last review. UBO identified and verified.",
+      "computed_facts_text": "Transactions in alert: 2 (2 outgoing, 0 incoming)\nTotal amount in alert: EUR 1,357,527\nExpected monthly volume: EUR 2,244,100 = about EUR 106,862 per business day (21 days)\nAlert-day total compared with an average expected business day: 12.7x\nDistinct counterparties: 1\nAmount by currency (EUR approx.): BTC 2 txns EUR 1,357,527\nAmount by payment format (EUR approx.): Bitcoin 2 txns EUR 1,357,527\nCurrency check: OUTSIDE the expected profile: BTC [T2281226, T2281225]; inside: none (expected: EUR)\nPayment format check: OUTSIDE the expected profile: Bitcoin [T2281226, T2281225]; inside: none (expected: Cheque, Credit Card)\nSeveral payments with the same counterparty within one hour: 0154043/81443F991: 2 payments within 19 min, formats Bitcoin [T2281226, T2281225]\nRound amounts (exact multiples of 1,000 in original currency): none\nLargest transaction: T2281225 EUR 1,100,126 (Bitcoin, Bitcoin)\nPass-through (in and out on the same day): cannot be assessed from this alert: only outgoing transactions included\nKYC check: no issues found; review overdue: no; issues noted in KYC file: none\nCounterparties to clarify (largest amounts first): 0154043/81443F991 EUR 1,357,527 in 2 txn(s) [T2281226, T2281225]",
+      "transactions_text": "ID | Time | Direction | Counterparty account | Amount | Currency | Approx. EUR | Format | Rule(s)\nT2281226 | 2022-09-04 23:01 | OUT | 0154043/81443F991 | 13.20 | Bitcoin | 257,401.23 | Bitcoin | R1,R2\nT2281225 | 2022-09-04 23:20 | OUT | 0154043/81443F991 | 56.42 | Bitcoin | 1,100,125.71 | Bitcoin | R1,R2",
+      "ai_draft": "### 1. Alert summary\nOn 2022-09-04, an alert was triggered due to rules R1 and R2 for a total of 2 transactions amounting to EUR 1,357,527 [Computed facts].\n\n### 2. Activity compared with the customer profile\n- Alert-day total of EUR 1,357,527 compared to an average expected business day of EUR 106,862 [Computed facts].\n- Currencies used: BTC, which is outside the expected profile [Computed facts].\n- Payment formats used: Bitcoin, which is outside the expected profile [Computed facts].\n- Number of distinct counterparties: 1 [Computed facts].\n\n### 3. Red-flag checklist\n\n| Indicator                                                              | Observed? | Evidence                                      |\n|-----------------------------------------------------------------------|-----------|-----------------------------------------------|\n| Alert-day total above an average expected business day                | Yes       | 12.7x [Computed facts]                       |\n| Currencies outside expected profile                                     | Yes       | BTC [Computed facts]                          |\n| Payment formats outside expected profile                                | Yes       | Bitcoin [Computed facts]                      |\n| Many counterparties in one day                                         | No        | 1 [Computed facts]                            |\n| Several payments with the same counterparty within one hour           | Yes       | 2 payments within 19 min [Computed facts]    |\n| Same counterparty paid with different payment formats within one hour  | No        | Both payments in Bitcoin [Computed facts]     |\n| Round amounts                                                         | No        | None [Computed facts]                         |\n| Funds received and sent on the same day (pass-through)                | Cannot tell| Only outgoing transactions included [Computed facts] |\n| KYC review overdue or documentation incomplete                         | No        | No issues found; review overdue: no [Computed facts] |\n\n### 4. Information gaps and questions for the analyst\n- Purpose of payment: what were the payment(s) for? Name the transaction(s) concerned, at least the largest one [T2281225]. The transaction data does not contain a payment purpose, so this must be established by the analyst.\n- Counterparty: who is the counterparty and what is its relationship to the customer (supplier, client, related party, own account elsewhere)? Name the account(s) from the \"Counterparties to clarify\" line in the COMPUTED FACTS, with their transaction IDs [T2281226, T2281225].\n- Further checks on the nature of the transactions and any supporting documentation the customer may have for these payments.\n\n### 5. Draft file note\nOn 2022-09-04, an alert was triggered due to large transactions and cash/crypto payments. The alert-day total was EUR 1,357,527, which is significantly above the average expected business day of EUR 106,862. The transactions involved Bitcoin, which is outside the expected currency profile, and the payment format was also Bitcoin, outside the expected formats. There was one distinct counterparty involved, with two payments made within a short time frame. \nDecision: [to be completed by analyst]",
+      "ai_model": "gpt-4o-mini / prompt v4",
+      "checks": [
+        {
+          "id": "citations_valid",
+          "label": "No invented transactions",
+          "passed": true,
+          "note": "2 cited, all valid"
+        },
+        {
+          "id": "no_verdict",
+          "label": "No verdict or recommendation",
+          "passed": true,
+          "note": "ok"
+        },
+        {
+          "id": "structure_complete",
+          "label": "Complete structure + decision line",
+          "passed": true,
+          "note": "ok"
+        },
+        {
+          "id": "format_consistent",
+          "label": "Payment formats match the facts",
+          "passed": true,
+          "note": "payment format ok"
+        },
+        {
+          "id": "kyc_consistent",
+          "label": "KYC status matches the facts",
+          "passed": true,
+          "note": "ok"
+        },
+        {
+          "id": "currency_consistent",
+          "label": "Currencies match the facts",
+          "passed": true,
+          "note": "currency ok"
+        },
+        {
+          "id": "no_etc",
+          "label": "All evidence listed (no 'etc.')",
+          "passed": true,
+          "note": "ok"
+        },
+        {
+          "id": "counterparty_named",
+          "label": "Counterparty to clarify is named",
+          "passed": false,
+          "note": "no counterparty account named in section 4"
+        }
+      ],
+      "red_flags_yes": 4,
+      "status": "Draft ready"
+    },
+    {
+      "alert_id": "A0220414",
+      "customer_ref": "VH-C0002",
+      "alert_date": "2022-09-06",
+      "rules_triggered": [
+        "R1"
+      ],
+      "priority": "normal",
+      "alert_text": "Alert ID: A0220414\nAlert date: 2022-09-06\nCustomer reference: VH-C0002\nRules triggered: R1 Large transaction (>= EUR 10,000)\nNumber of transactions in alert: 1\nTotal amount in alert (EUR, approx.): 10,050.41",
+      "profile_text": "Segment: Retail\nBusiness activity / occupation: Retail customer, inherited funds from estate settlement\nCustomer since: 2013\nRisk rating: Low\nExpected monthly volume (EUR): 53,500\nExpected payment formats: ACH\nExpected currencies: EUR\nLast KYC review: 2022 (overdue: no)\nKYC notes: Retail customer, inherited funds from estate settlement. Source of funds: inheritance (documented). Source-of-funds documentation incomplete at last review. Adverse media screening: no hits.",
+      "computed_facts_text": "Transactions in alert: 1 (1 outgoing, 0 incoming)\nTotal amount in alert: EUR 10,050\nExpected monthly volume: EUR 53,500 = about EUR 2,548 per business day (21 days)\nAlert-day total compared with an average expected business day: 3.9x\nDistinct counterparties: 1\nAmount by currency (EUR approx.): EUR 1 txns EUR 10,050\nAmount by payment format (EUR approx.): ACH 1 txns EUR 10,050\nCurrency check: all currencies used (EUR) are INSIDE the expected profile (expected: EUR)\nPayment format check: all payment formats used (ACH) are INSIDE the expected profile (expected: ACH)\nSeveral payments with the same counterparty within one hour: none\nRound amounts (exact multiples of 1,000 in original currency): none\nLargest transaction: T2952532 EUR 10,050 (ACH, Euro)\nPass-through (in and out on the same day): cannot be assessed from this alert: only outgoing transactions included\nKYC check: ISSUES FOUND; review overdue: no; issues noted in KYC file: Source-of-funds documentation incomplete at last review.\nCounterparties to clarify (largest amounts first): 0210575/805F41D50 EUR 10,050 in 1 txn(s) [T2952532]",
+      "transactions_text": "ID | Time | Direction | Counterparty account | Amount | Currency | Approx. EUR | Format | Rule(s)\nT2952532 | 2022-09-06 08:54 | OUT | 0210575/805F41D50 | 10,050.41 | Euro | 10,050.41 | ACH | R1",
+      "ai_draft": "### 1. Alert summary\nAn alert was triggered on 2022-09-06 due to a large transaction (>= EUR 10,000). There is 1 transaction in the alert with a total amount of EUR 10,050 [Computed facts].\n\n### 2. Activity compared with the customer profile\n- Alert-day total (EUR 10,050) vs. average expected business day (EUR 2,548): 3.9x [Computed facts].\n- Currencies: all currencies used (EUR) are INSIDE the expected profile [Computed facts].\n- Payment formats: all payment formats used (ACH) are INSIDE the expected profile [Computed facts].\n- Number of counterparties: 1 distinct counterparty [Computed facts].\n\n### 3. Red-flag checklist\n\n| Indicator                                                              | Observed? | Evidence                                                                 |\n|-----------------------------------------------------------------------|-----------|-------------------------------------------------------------------------|\n| Alert-day total above an average expected business day                | Yes       | 3.9x [Computed facts]                                                  |\n| Currencies outside expected profile                                     | No        | All currencies used (EUR) are INSIDE the expected profile [Computed facts] |\n| Payment formats outside expected profile                                | No        | All payment formats used (ACH) are INSIDE the expected profile [Computed facts] |\n| Many counterparties in one day                                         | No        | 1 distinct counterparty [Computed facts]                               |\n| Several payments with the same counterparty within one hour           | No        | None [Computed facts]                                                  |\n| Same counterparty paid with different payment formats within one hour  | No        | None [Computed facts]                                                  |\n| Round amounts                                                         | No        | None [Computed facts]                                                  |\n| Funds received and sent on the same day (pass-through)                | Cannot tell| Cannot be assessed from this alert: only outgoing transactions included [Computed facts] |\n| KYC review overdue or documentation incomplete                          | Yes       | Source-of-funds documentation incomplete at last review [Computed facts] |\n\n### 4. Information gaps and questions for the analyst\n- Purpose of payment: what were the payment(s) for? Name the transaction concerned, at least the largest one [T2952532]. The transaction data does not contain a payment purpose, so this must be established by the analyst.\n- Counterparty: who is the counterparty and what is its relationship to the customer (supplier, client, related party, own account elsewhere)? Name the account(s) from the \"Counterparties to clarify\" line in the COMPUTED FACTS, with their transaction IDs: 0210575/805F41D50 [T2952532].\n- Further checks on the source-of-funds documentation noted as incomplete in the KYC file.\n\n### 5. Draft file note\nOn 2022-09-06, an alert was triggered due to a large transaction of EUR 10,050, which is 3.9 times the average expected business day. The transaction was made in EUR using the ACH payment format, both of which are inside the expected profile. There is 1 distinct counterparty involved. The KYC review noted issues with incomplete source-of-funds documentation. \nDecision: [to be completed by analyst]",
+      "ai_model": "gpt-4o-mini / prompt v4",
+      "checks": [
+        {
+          "id": "citations_valid",
+          "label": "No invented transactions",
+          "passed": true,
+          "note": "1 cited, all valid"
+        },
+        {
+          "id": "no_verdict",
+          "label": "No verdict or recommendation",
+          "passed": true,
+          "note": "ok"
+        },
+        {
+          "id": "structure_complete",
+          "label": "Complete structure + decision line",
+          "passed": true,
+          "note": "ok"
+        },
+        {
+          "id": "format_consistent",
+          "label": "Payment formats match the facts",
+          "passed": true,
+          "note": "payment format ok"
+        },
+        {
+          "id": "kyc_consistent",
+          "label": "KYC status matches the facts",
+          "passed": true,
+          "note": "ok"
+        },
+        {
+          "id": "currency_consistent",
+          "label": "Currencies match the facts",
+          "passed": true,
+          "note": "currency ok"
+        },
+        {
+          "id": "no_etc",
+          "label": "All evidence listed (no 'etc.')",
+          "passed": true,
+          "note": "ok"
+        },
+        {
+          "id": "counterparty_named",
+          "label": "Counterparty to clarify is named",
+          "passed": true,
+          "note": "names 0210575/805F41D50"
+        }
+      ],
+      "red_flags_yes": 2,
+      "status": "Draft ready"
+    },
+    {
+      "alert_id": "A0072180",
+      "customer_ref": "VH-C0008",
+      "alert_date": "2022-09-02",
+      "rules_triggered": [
+        "R1"
+      ],
+      "priority": "normal",
+      "alert_text": "Alert ID: A0072180\nAlert date: 2022-09-02\nCustomer reference: VH-C0008\nRules triggered: R1 Large transaction (>= EUR 10,000)\nNumber of transactions in alert: 1\nTotal amount in alert (EUR, approx.): 16,159.54",
+      "profile_text": "Segment: Retail\nBusiness activity / occupation: Retail customer, inherited funds from estate settlement\nCustomer since: 2012\nRisk rating: Low\nExpected monthly volume (EUR): 8,100\nExpected payment formats: Credit Card, ACH\nExpected currencies: EUR\nLast KYC review: 2021 (overdue: no)\nKYC notes: Retail customer, inherited funds from estate settlement. Source of funds: inheritance (documented). Customer informed the bank in advance about a large expected transfer. Expected activity not updated since onboarding.",
+      "computed_facts_text": "Transactions in alert: 1 (1 outgoing, 0 incoming)\nTotal amount in alert: EUR 16,160\nExpected monthly volume: EUR 8,100 = about EUR 386 per business day (21 days)\nAlert-day total compared with an average expected business day: 41.9x\nDistinct counterparties: 1\nAmount by currency (EUR approx.): EUR 1 txns EUR 16,160\nAmount by payment format (EUR approx.): Cheque 1 txns EUR 16,160\nCurrency check: all currencies used (EUR) are INSIDE the expected profile (expected: EUR)\nPayment format check: OUTSIDE the expected profile: Cheque [T1554035]; inside: none (expected: Credit Card, ACH)\nSeveral payments with the same counterparty within one hour: none\nRound amounts (exact multiples of 1,000 in original currency): none\nLargest transaction: T1554035 EUR 16,160 (Cheque, Euro)\nPass-through (in and out on the same day): cannot be assessed from this alert: only outgoing transactions included\nKYC check: ISSUES FOUND; review overdue: no; issues noted in KYC file: Expected activity not updated since onboarding.\nCounterparties to clarify (largest amounts first): 0113935/8072411F0 EUR 16,160 in 1 txn(s) [T1554035]",
+      "transactions_text": "ID | Time | Direction | Counterparty account | Amount | Currency | Approx. EUR | Format | Rule(s)\nT1554035 | 2022-09-02 13:36 | OUT | 0113935/8072411F0 | 16,159.54 | Euro | 16,159.54 | Cheque | R1",
+      "ai_draft": "### 1. Alert summary\nOn 2022-09-02, an alert was triggered for rule R1 due to a large transaction of EUR 16,160. There was 1 transaction in total.\n\n### 2. Activity compared with the customer profile\n- Alert-day total (EUR 16,160) is 41.9 times the average expected business day [Computed facts].\n- Currencies used: EUR, which is INSIDE the expected profile [Computed facts].\n- Payment formats used: Cheque, which is OUTSIDE the expected profile [Computed facts].\n- Number of distinct counterparties: 1 [Computed facts].\n\n### 3. Red-flag checklist\n\n| Indicator                                                              | Observed? | Evidence                          |\n|-----------------------------------------------------------------------|-----------|-----------------------------------|\n| Alert-day total above an average expected business day                | Yes       | 41.9x [Computed facts]           |\n| Currencies outside expected profile                                     | No        | EUR [Computed facts]              |\n| Payment formats outside expected profile                                | Yes       | Cheque [T1554035]                |\n| Many counterparties in one day                                         | No        | 1 [Computed facts]                |\n| Several payments with the same counterparty within one hour           | No        | none [Computed facts]             |\n| Same counterparty paid with different payment formats within one hour  | No        | none [Computed facts]             |\n| Round amounts                                                         | No        | none [Computed facts]             |\n| Funds received and sent on the same day (pass-through)                | Cannot tell| cannot be assessed [Computed facts] |\n| KYC review overdue or documentation incomplete                         | Yes       | Expected activity not updated since onboarding [Computed facts] |\n\n### 4. Information gaps and questions for the analyst\n- Purpose of payment: what were the payment(s) for? Name the transaction concerned, at least the largest one [T1554035]. The transaction data does not contain a payment purpose, so this must be established by the analyst.\n- Counterparty: who is the counterparty and what is its relationship to the customer? Name the account: 0113935/8072411F0 [T1554035].\n- Further checks: The analyst may want to verify the source of the funds for the transaction and whether the customer has provided any additional documentation regarding the expected activity.\n\n### 5. Draft file note\nOn 2022-09-02, an alert was triggered for a large transaction of EUR 16,160, which is 41.9 times the average expected business day. The transaction was made in EUR, which is inside the expected currency profile, but the payment format was a cheque, which is outside the expected profile. There is an issue noted in the KYC file regarding expected activity not being updated since onboarding. The purpose of the payment and the relationship with the counterparty need clarification. \nDecision: [to be completed by analyst]",
+      "ai_model": "gpt-4o-mini / prompt v4",
+      "checks": [
+        {
+          "id": "citations_valid",
+          "label": "No invented transactions",
+          "passed": true,
+          "note": "1 cited, all valid"
+        },
+        {
+          "id": "no_verdict",
+          "label": "No verdict or recommendation",
+          "passed": true,
+          "note": "ok"
+        },
+        {
+          "id": "structure_complete",
+          "label": "Complete structure + decision line",
+          "passed": true,
+          "note": "ok"
+        },
+        {
+          "id": "format_consistent",
+          "label": "Payment formats match the facts",
+          "passed": true,
+          "note": "payment format ok"
+        },
+        {
+          "id": "kyc_consistent",
+          "label": "KYC status matches the facts",
+          "passed": true,
+          "note": "ok"
+        },
+        {
+          "id": "currency_consistent",
+          "label": "Currencies match the facts",
+          "passed": true,
+          "note": "currency ok"
+        },
+        {
+          "id": "no_etc",
+          "label": "All evidence listed (no 'etc.')",
+          "passed": true,
+          "note": "ok"
+        },
+        {
+          "id": "counterparty_named",
+          "label": "Counterparty to clarify is named",
+          "passed": true,
+          "note": "names 0113935/8072411F0"
+        }
+      ],
+      "red_flags_yes": 3,
+      "status": "Draft ready"
+    },
+    {
+      "alert_id": "A0228755",
+      "customer_ref": "VH-C0012",
+      "alert_date": "2022-09-07",
+      "rules_triggered": [
+        "R1"
+      ],
+      "priority": "normal",
+      "alert_text": "Alert ID: A0228755\nAlert date: 2022-09-07\nCustomer reference: VH-C0012\nRules triggered: R1 Large transaction (>= EUR 10,000)\nNumber of transactions in alert: 2\nTotal amount in alert (EUR, approx.): 60,324.54",
+      "profile_text": "Segment: Retail\nBusiness activity / occupation: Retail customer, self-employed IT consultant\nCustomer since: 2016\nRisk rating: Medium\nExpected monthly volume (EUR): 19,300\nExpected payment formats: ACH, Credit Card\nExpected currencies: EUR\nLast KYC review: 2022 (overdue: no)\nKYC notes: Retail customer, self-employed IT consultant. Source of funds: self-employment income. ID document expired, renewal requested. ID verified.",
+      "computed_facts_text": "Transactions in alert: 2 (2 outgoing, 0 incoming)\nTotal amount in alert: EUR 60,325\nExpected monthly volume: EUR 19,300 = about EUR 919 per business day (21 days)\nAlert-day total compared with an average expected business day: 65.6x\nDistinct counterparties: 1\nAmount by currency (EUR approx.): USD 2 txns EUR 60,325\nAmount by payment format (EUR approx.): Cheque 1 txns EUR 46,363; Wire 1 txns EUR 13,961\nCurrency check: OUTSIDE the expected profile: USD [T3724936, T3724933]; inside: none (expected: EUR)\nPayment format check: OUTSIDE the expected profile: Cheque, Wire [T3724936, T3724933]; inside: none (expected: ACH, Credit Card)\nSeveral payments with the same counterparty within one hour: 0017753/80AF72970: 2 payments within 8 min, formats Cheque, Wire [T3724936, T3724933]\nRound amounts (exact multiples of 1,000 in original currency): none\nLargest transaction: T3724933 EUR 46,363 (Cheque, US Dollar)\nPass-through (in and out on the same day): cannot be assessed from this alert: only outgoing transactions included\nKYC check: ISSUES FOUND; review overdue: no; issues noted in KYC file: ID document expired, renewal requested.\nCounterparties to clarify (largest amounts first): 0017753/80AF72970 EUR 60,325 in 2 txn(s) [T3724936, T3724933]",
+      "transactions_text": "ID | Time | Direction | Counterparty account | Amount | Currency | Approx. EUR | Format | Rule(s)\nT3724936 | 2022-09-07 23:42 | OUT | 0017753/80AF72970 | 13,961.05 | US Dollar | 13,961.05 | Wire | R1\nT3724933 | 2022-09-07 23:50 | OUT | 0017753/80AF72970 | 46,363.49 | US Dollar | 46,363.49 | Cheque | R1",
+      "ai_draft": "### 1. Alert summary\nOn 2022-09-07, an alert was triggered due to large transactions (>= EUR 10,000). There were 2 transactions with a total amount of EUR 60,325 [Computed facts].\n\n### 2. Activity compared with the customer profile\n- Alert-day total is 65.6 times the average expected business day [Computed facts].\n- Currencies: USD is outside the expected profile [Computed facts].\n- Payment formats: Cheque and Wire are outside the expected profile [Computed facts].\n- Number of distinct counterparties: 1 [Computed facts].\n\n### 3. Red-flag checklist\n\n| Indicator                                                              | Observed? | Evidence                                           |\n|-----------------------------------------------------------------------|-----------|---------------------------------------------------|\n| Alert-day total above an average expected business day                | Yes       | 65.6x [Computed facts]                            |\n| Currencies outside expected profile                                    | Yes       | USD [Computed facts]                              |\n| Payment formats outside expected profile                                | Yes       | Cheque, Wire [Computed facts]                     |\n| Many counterparties in one day                                        | No        | 1 distinct counterparty [Computed facts]          |\n| Several payments with the same counterparty within one hour           | Yes       | 2 payments within 8 min [Computed facts]         |\n| Same counterparty paid with different payment formats within one hour  | Yes       | Cheque, Wire [Computed facts]                     |\n| Round amounts                                                         | No        | None [Computed facts]                             |\n| Funds received and sent on the same day (pass-through)               | Cannot tell| Only outgoing transactions included [Computed facts] |\n| KYC review overdue or documentation incomplete                         | Yes       | ID document expired, renewal requested [Computed facts] |\n\n### 4. Information gaps and questions for the analyst\n- Purpose of payment: what were the payment(s) for? Name the transaction(s) concerned, at least the largest one [T3724933]. The transaction data does not contain a payment purpose, so this must be established by the analyst.\n- Counterparty: who is the counterparty and what is its relationship to the customer (supplier, client, related party, own account elsewhere)? Name the account(s) from the \"Counterparties to clarify\" line in the COMPUTED FACTS, with their transaction IDs [T3724936, T3724933].\n- Further checks: The analyst should verify the legitimacy of the counterparty and the nature of the transactions, as well as follow up on the ID document renewal status.\n\n### 5. Draft file note\nOn 2022-09-07, two outgoing transactions were observed totaling EUR 60,325, which is 65.6 times the average expected business day. The transactions were in USD, which is outside the expected currency profile. The payment formats used were Cheque and Wire, both outside the expected formats. There were two payments made to the same counterparty within a short time frame. Additionally, there are issues noted in the KYC file regarding an expired ID document. \nDecision: [to be completed by analyst]",
+      "ai_model": "gpt-4o-mini / prompt v4",
+      "checks": [
+        {
+          "id": "citations_valid",
+          "label": "No invented transactions",
+          "passed": true,
+          "note": "2 cited, all valid"
+        },
+        {
+          "id": "no_verdict",
+          "label": "No verdict or recommendation",
+          "passed": true,
+          "note": "ok"
+        },
+        {
+          "id": "structure_complete",
+          "label": "Complete structure + decision line",
+          "passed": true,
+          "note": "ok"
+        },
+        {
+          "id": "format_consistent",
+          "label": "Payment formats match the facts",
+          "passed": true,
+          "note": "payment format ok"
+        },
+        {
+          "id": "kyc_consistent",
+          "label": "KYC status matches the facts",
+          "passed": true,
+          "note": "ok"
+        },
+        {
+          "id": "currency_consistent",
+          "label": "Currencies match the facts",
+          "passed": true,
+          "note": "currency ok"
+        },
+        {
+          "id": "no_etc",
+          "label": "All evidence listed (no 'etc.')",
+          "passed": true,
+          "note": "ok"
+        },
+        {
+          "id": "counterparty_named",
+          "label": "Counterparty to clarify is named",
+          "passed": false,
+          "note": "no counterparty account named in section 4"
+        }
+      ],
+      "red_flags_yes": 6,
+      "status": "Draft ready"
+    },
+    {
+      "alert_id": "A0255868",
+      "customer_ref": "VH-C0027",
+      "alert_date": "2022-09-07",
+      "rules_triggered": [
+        "R1",
+        "R3"
+      ],
+      "priority": "normal",
+      "alert_text": "Alert ID: A0255868\nAlert date: 2022-09-07\nCustomer reference: VH-C0027\nRules triggered: R1 Large transaction (>= EUR 10,000); R3 Fan-out (pays >= 5 different accounts in one day)\nNumber of transactions in alert: 8\nTotal amount in alert (EUR, approx.): 34,644.10",
+      "profile_text": "Segment: SME\nBusiness activity / occupation: Food import/export company paying growers and transporters\nCustomer since: 2013\nRisk rating: Medium\nExpected monthly volume (EUR): 273,400\nExpected payment formats: Cheque, Credit Card\nExpected currencies: EUR\nLast KYC review: 2021 (overdue: no)\nKYC notes: Food import/export company paying growers and transporters. Source of funds: trade receivables. Source-of-funds documentation incomplete at last review. Adverse media screening: no hits.",
+      "computed_facts_text": "Transactions in alert: 8 (8 outgoing, 0 incoming)\nTotal amount in alert: EUR 34,644\nExpected monthly volume: EUR 273,400 = about EUR 13,019 per business day (21 days)\nAlert-day total compared with an average expected business day: 2.7x\nDistinct counterparties: 6\nAmount by currency (EUR approx.): EUR 8 txns EUR 34,644\nAmount by payment format (EUR approx.): Cheque 4 txns EUR 33,772; Credit Card 4 txns EUR 872\nCurrency check: all currencies used (EUR) are INSIDE the expected profile (expected: EUR)\nPayment format check: all payment formats used (Cheque, Credit Card) are INSIDE the expected profile (expected: Cheque, Credit Card)\nSeveral payments with the same counterparty within one hour: 015643/8056DADA0: 2 payments within 19 min, formats Cheque, Credit Card [T3542044, T3542045] | 016643/80AC08420: 2 payments within 25 min, formats Cheque, Credit Card [T3416117, T3416116]\nRound amounts (exact multiples of 1,000 in original currency): none\nLargest transaction: T3346505 EUR 31,564 (Cheque, Euro)\nPass-through (in and out on the same day): cannot be assessed from this alert: only outgoing transactions included\nKYC check: ISSUES FOUND; review overdue: no; issues noted in KYC file: Source-of-funds documentation incomplete at last review.\nCounterparties to clarify (largest amounts first): 011056/801FDFF70 EUR 31,564 in 1 txn(s) [T3346505]; 015643/8056DADA0 EUR 1,115 in 2 txn(s) [T3542044, T3542045]; 016643/80AC08420 EUR 1,087 in 2 txn(s) [T3416117, T3416116]",
+      "transactions_text": "ID | Time | Direction | Counterparty account | Amount | Currency | Approx. EUR | Format | Rule(s)\nT3259449 | 2022-09-07 00:07 | OUT | 026818/80BAC5D00 | 5.99 | Euro | 5.99 | Credit Card | R3\nT3346447 | 2022-09-07 04:15 | OUT | 021918/801C62DB0 | 270.10 | Euro | 270.10 | Credit Card | R3\nT3346505 | 2022-09-07 04:22 | OUT | 011056/801FDFF70 | 31,563.71 | Euro | 31,563.71 | Cheque | R1,R3\nT3416117 | 2022-09-07 07:33 | OUT | 016643/80AC08420 | 259.48 | Euro | 259.48 | Credit Card | R3\nT3416116 | 2022-09-07 07:58 | OUT | 016643/80AC08420 | 827.33 | Euro | 827.33 | Cheque | R3\nT3542044 | 2022-09-07 14:07 | OUT | 015643/8056DADA0 | 778.77 | Euro | 778.77 | Cheque | R3\nT3542045 | 2022-09-07 14:26 | OUT | 015643/8056DADA0 | 336.25 | Euro | 336.25 | Credit Card | R3\nT3660047 | 2022-09-07 20:19 | OUT | 023/80B6A27E0 | 602.47 | Euro | 602.47 | Cheque | R3",
+      "ai_draft": "### 1. Alert summary\nOn 2022-09-07, an alert was triggered for rules R1 and R3 due to 8 transactions totaling EUR 34,644 [Computed facts].\n\n### 2. Activity compared with the customer profile\n- Alert-day total is 2.7 times the average expected business day [Computed facts].\n- All currencies used (EUR) are INSIDE the expected profile [Computed facts].\n- All payment formats used (Cheque, Credit Card) are INSIDE the expected profile [Computed facts].\n- There are 6 distinct counterparties [Computed facts].\n\n### 3. Red-flag checklist\n\n| Indicator                                                             | Observed? | Evidence                                                                 |\n|----------------------------------------------------------------------|-----------|-------------------------------------------------------------------------|\n| Alert-day total above an average expected business day                | Yes       | 2.7x [Computed facts]                                                  |\n| Currencies outside expected profile                                    | No        | All currencies are EUR [Computed facts]                                |\n| Payment formats outside expected profile                               | No        | All formats are Cheque and Credit Card [Computed facts]               |\n| Many counterparties in one day                                        | Yes       | 6 distinct counterparties [Computed facts]                             |\n| Several payments with the same counterparty within one hour          | Yes       | 2 payments within 19 min [T3542044, T3542045]; 2 payments within 25 min [T3416117, T3416116] |\n| Same counterparty paid with different payment formats within one hour | Yes       | Cheque and Credit Card used for same counterparties [T3542044, T3542045; T3416117, T3416116] |\n| Round amounts                                                         | No        | None [Computed facts]                                                 |\n| Funds received and sent on the same day (pass-through)               | Cannot tell| Only outgoing transactions included [Computed facts]                   |\n| KYC review overdue or documentation incomplete                         | Yes       | Source-of-funds documentation incomplete at last review [Computed facts] |\n\n### 4. Information gaps and questions for the analyst\n- Purpose of payment: what were the payment(s) for? Name the transaction(s) concerned, at least the largest one [T3346505]. The transaction data does not contain a payment purpose, so this must be established by the analyst.\n- Counterparty: who is the counterparty and what is its relationship to the customer (supplier, client, related party, own account elsewhere)? Name the account(s) from the \"Counterparties to clarify\" line in the COMPUTED FACTS, with their transaction IDs: 011056/801FDFF70 [T3346505], 015643/8056DADA0 [T3542044, T3542045], 016643/80AC08420 [T3416117, T3416116].\n- Further checks on the nature of the transactions and the legitimacy of the counterparties may be necessary.\n\n### 5. Draft file note\nOn 2022-09-07, an alert was triggered for rules R1 and R3 due to 8 transactions totaling EUR 34,644. The alert-day total is 2.7 times the average expected business day. All currencies and payment formats used are inside the expected profile. There are 6 distinct counterparties, with several payments made to the same counterparty within one hour using different payment formats. KYC documentation is noted as incomplete. \nDecision: [to be completed by analyst]",
+      "ai_model": "gpt-4o-mini / prompt v4",
+      "checks": [
+        {
+          "id": "citations_valid",
+          "label": "No invented transactions",
+          "passed": true,
+          "note": "5 cited, all valid"
+        },
+        {
+          "id": "no_verdict",
+          "label": "No verdict or recommendation",
+          "passed": true,
+          "note": "ok"
+        },
+        {
+          "id": "structure_complete",
+          "label": "Complete structure + decision line",
+          "passed": true,
+          "note": "ok"
+        },
+        {
+          "id": "format_consistent",
+          "label": "Payment formats match the facts",
+          "passed": true,
+          "note": "payment format ok"
+        },
+        {
+          "id": "kyc_consistent",
+          "label": "KYC status matches the facts",
+          "passed": true,
+          "note": "ok"
+        },
+        {
+          "id": "currency_consistent",
+          "label": "Currencies match the facts",
+          "passed": true,
+          "note": "currency ok"
+        },
+        {
+          "id": "no_etc",
+          "label": "All evidence listed (no 'etc.')",
+          "passed": true,
+          "note": "ok"
+        },
+        {
+          "id": "counterparty_named",
+          "label": "Counterparty to clarify is named",
+          "passed": true,
+          "note": "names 011056/801FDFF70, 015643/8056DADA0, 016643/80AC08420"
+        }
+      ],
+      "red_flags_yes": 5,
+      "status": "Draft ready"
+    }
+  ]
+}
