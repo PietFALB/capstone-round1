@@ -19,6 +19,7 @@ from __future__ import annotations
 import html
 import importlib.util
 import os
+import uuid
 import re
 from pathlib import Path
 
@@ -109,8 +110,11 @@ def load_decisions() -> pd.DataFrame:
 
 def thread_cfg(aid: str) -> dict:
     """One graph thread per alert review; a new review of the same alert gets a new thread."""
+    # The checkpointer is shared by all visitors (cache_resource), so the thread id
+    # includes a per-browser-session id: one visitor's review never leaks into another's.
+    sid = st.session_state.setdefault("sid", uuid.uuid4().hex[:8])
     n = st.session_state.setdefault("thread_n", {}).get(aid, 0)
-    return {"configurable": {"thread_id": f"{aid}-{n}"}}
+    return {"configurable": {"thread_id": f"{aid}-{sid}-{n}"}}
 
 
 def new_thread(aid: str) -> None:
