@@ -1,5 +1,5 @@
 """
-Veldhaven Bank – AML alert triage assistant (MVP)
+Glassbox – AML alert triage assistant for Veldhaven Bank (MVP)
 
 Streamlit front end on top of a LangGraph workflow (mvp/graph.py):
     gather_facts → draft → check → ⏸ human_review → log_decision
@@ -196,15 +196,15 @@ def steps_html(values: dict, nxt: tuple) -> str:
 # UI
 # --------------------------------------------------------------------------
 
-st.set_page_config(page_title="Veldhaven – AML alert triage", layout="wide", page_icon="🔎")
+st.set_page_config(page_title="Glassbox – AML alert triage", layout="wide", page_icon="🔎")
 st.markdown(CSS, unsafe_allow_html=True)
 wf.load_env()
 model = os.getenv("OPENAI_MODEL", wf.DEFAULT_MODEL)
 has_key = bool(os.getenv("OPENAI_API_KEY") or os.getenv("VELDHAVEN_DRAFT_STUB"))
 
 st.markdown(
-    "<div class='vh-header'><div><div class='t'>Veldhaven Bank · AML alert review</div>"
-    "<div class='s'>The AI drafts; the analyst decides. Every draft is checked automatically.</div></div>"
+    "<div class='vh-header'><div><div class='t'>Glassbox · AML alert review</div>"
+    "<div class='s'>For Veldhaven Bank · The AI drafts; the analyst decides. Every draft is checked automatically.</div></div>"
     f"<div class='tag'>MVP · LangGraph · {html.escape(model)} · prompt {wf.PROMPT_VERSION} · synthetic data</div></div>",
     unsafe_allow_html=True)
 
